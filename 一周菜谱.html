@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>一周家庭菜谱 · 五口之家</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;background:#faf7f2;color:#333;line-height:1.7;padding:16px;max-width:920px;margin:0 auto;word-break:break-word;overflow-wrap:break-word}
+h1{text-align:center;font-size:1.8em;color:#b71c1c;margin:20px 0 4px;letter-spacing:2px}
+.sub{text-align:center;color:#888;font-size:.9em;margin-bottom:10px}
+.concept{background:#fff3e0;border:1px solid #ffcc80;border-radius:12px;padding:14px 18px;margin-bottom:24px;font-size:.9em;color:#e65100}
+.concept b{color:#bf360c}
+.legend{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:24px}
+.legend span{font-size:.78em;padding:2px 10px;border-radius:12px;border:1px solid #e0d6cc}
+.l-big{background:#fff3e0;color:#e65100}
+.l-share{background:#e3f2fd;color:#1565c0}
+.l-leaf{background:#f1f8e9;color:#558b2f}
+.l-soup{background:#fff8e1;color:#f57f17}
+.l-spicy{background:#fbe9e7;color:#bf360c}
+.l-left{background:#ede7f6;color:#4527a0}
+
+.day{background:#fff;border-radius:14px;margin-bottom:24px;box-shadow:0 2px 14px rgba(0,0,0,.05)}
+.day-head{padding:12px 20px;color:#fff;font-weight:700;font-size:1.1em;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;border-radius:14px 14px 0 0}
+.d1 .day-head{background:linear-gradient(135deg,#c62828,#e53935)}
+.d2 .day-head{background:linear-gradient(135deg,#e65100,#f4511e)}
+.d3 .day-head{background:linear-gradient(135deg,#ef6c00,#fb8c00)}
+.d4 .day-head{background:linear-gradient(135deg,#2e7d32,#43a047)}
+.d5 .day-head{background:linear-gradient(135deg,#1565c0,#1e88e5)}
+.d6 .day-head{background:linear-gradient(135deg,#6a1b9a,#8e24aa)}
+.d7 .day-head{background:linear-gradient(135deg,#4e342e,#6d4c41)}
+.share-badge{font-size:.78em;background:rgba(255,255,255,.25);padding:3px 12px;border-radius:12px;font-weight:400}
+
+.shop-inline{padding:14px 20px;background:#fef9f4;border-bottom:1px solid #f0ebe5}
+.shop-inline .sd-title{font-weight:700;color:#e65100;margin-bottom:6px;font-size:.9em}
+.shop-inline .si-wrap{display:flex;flex-wrap:wrap;gap:4px}
+.shop-inline .si{background:#fff;padding:2px 9px;border-radius:10px;font-size:.8em;border:1px solid #f5e6d8}
+.shop-inline .si.b{background:#e3f2fd;border-color:#bbdefb}
+.shop-inline .si.b::after{content:' 👶';font-size:.75em}
+
+.meal{padding:14px 20px}
+.meal+.meal{border-top:1px solid #f0ebe5}
+.meal-title{font-size:1em;font-weight:700;color:#b71c1c;margin-bottom:10px}
+.meal-title small{font-weight:400;color:#999;font-size:.82em}
+
+.dish{margin-bottom:12px;padding-bottom:12px;border-bottom:1px dashed #f0ebe5}
+.dish:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.dh{display:flex;align-items:center;gap:6px;margin-bottom:4px;flex-wrap:wrap}
+.dn{font-weight:700;font-size:.95em}
+.tag{font-size:.7em;padding:1px 7px;border-radius:9px;font-weight:600}
+.t-big{background:#fff3e0;color:#e65100}
+.t-share{background:#e3f2fd;color:#1565c0}
+.t-leaf{background:#f1f8e9;color:#558b2f}
+.t-soup{background:#fff8e1;color:#f57f17}
+.t-spicy{background:#fbe9e7;color:#bf360c}
+.t-left{background:#ede7f6;color:#4527a0}
+.t-veg{background:#e8f5e9;color:#2e7d32}
+.t-meat{background:#fce4ec;color:#c62828}
+.t-egg{background:#fff9c4;color:#f9a825}
+
+.ing{font-size:.85em;color:#666;margin-bottom:3px}
+.ing b{color:#555}
+.rp{font-size:.87em;color:#444;padding-left:10px;border-left:3px solid #ffcc80;margin-top:3px}
+.rp .s{display:block;margin-bottom:2px}
+.baby-tip{font-size:.83em;color:#1565c0;background:#e3f2fd;padding:5px 10px;border-radius:7px;margin-top:3px}
+.baby-tip b{color:#0d47a1}
+.left-note{font-size:.83em;color:#6a1b9a;background:#ede7f6;padding:5px 10px;border-radius:7px;margin-top:2px}
+
+.baby-sec{background:#f0f7ff;padding:14px 20px;border-top:2px solid #bbdefb;border-radius:0 0 14px 14px}
+.baby-sec .meal-title{color:#1565c0}
+.bm{margin-bottom:8px;padding:7px 10px;background:#fff;border-radius:7px;border-left:3px solid #90caf9;font-size:.87em}
+.bm b{color:#1565c0}
+
+.shop{background:#fff;border-radius:14px;padding:18px 20px;margin-bottom:24px;box-shadow:0 2px 14px rgba(0,0,0,.05)}
+.shop h2{font-size:1.2em;color:#b71c1c;margin-bottom:14px}
+.si-wrap{display:flex;flex-wrap:wrap;gap:4px}
+.si{background:#fef9f4;padding:2px 9px;border-radius:10px;font-size:.8em;border:1px solid #f5e6d8}
+.si.b{background:#e3f2fd;border-color:#bbdefb}
+.si.b::after{content:' 👶';font-size:.75em}
+
+.tips{background:#fff;border-radius:14px;padding:18px 20px;margin-bottom:24px;box-shadow:0 2px 14px rgba(0,0,0,.05)}
+.tips h2{font-size:1.1em;color:#2e7d32;margin-bottom:10px}
+.tips p{font-size:.87em;margin-bottom:7px;color:#555}
+</style>
+</head>
+<body>
+
+<h1>一周家庭菜谱</h1>
+<p class="sub">五口之家 · 每天8菜（2大菜+6配菜）· 宝宝食材联动 · 大菜午做晚续</p>
+
+<div class="concept">
+  <b>核心思路：</b>每天午餐8个菜（2个大菜+6个配菜，汤不算菜），晚餐大菜热剩菜+几个新菜。宝宝排敏吃什么食材，大人当天就做什么食材的菜，买一次全家共用。大菜覆盖八大菜系，一周不重样。
+</div>
+
+<div class="legend">
+  <span class="l-big">🔥 大菜（午做晚续）</span>
+  <span class="l-share">👶 和宝宝共用食材</span>
+  <span class="l-leaf">叶菜</span>
+  <span class="l-soup">汤（不算菜）</span>
+  <span class="l-spicy">🌶 辣</span>
+  <span class="l-left">↻ 晚餐剩菜</span>
+</div>
+
+<!-- ===================== 周一：山药日（D1） ===================== -->
+<div class="day d1">
+<div class="day-head">
+  <span>周一 · 山药日（D1）</span>
+  <span class="share-badge">👶 共用：山药 + 猪肉 + 青菜 + 南瓜</span>
+</div>
+
+<div class="shop-inline">
+  <div class="sd-title">🛒 今日采购</div>
+  <div class="si-wrap">
+    <span class="si">排骨1斤</span>
+    <span class="si">五花肉1.5斤</span>
+    <span class="si b">山药2根</span>
+    <span class="si">猪前腿肉200g</span>
+    <span class="si b">南瓜半个</span>
+    <span class="si">螺丝椒200g</span>
+    <span class="si">丝瓜1根</span>
+    <span class="si">空心菜1把</span>
+    <span class="si b">青菜1把</span>
+    <span class="si">芹菜1把</span>
+    <span class="si">香干3块</span>
+    <span class="si b">红薯2个</span>
+    <span class="si">鸡蛋4个</span>
+    <span class="si">西红柿2个</span>
+    <span class="si">小白菜1把</span>
+  </div>
+</div>
+
+<div class="meal">
+<div class="meal-title">🌅 午餐 <small>（8菜：2大菜+6配菜）</small></div>
+
+<div class="dish">
+  <div class="dh"><span class="dn">① 山药炖排骨</span><span class="tag t-big">大菜</span><span class="tag t-share">👶共用</span></div>
+  <div class="ing"><b>食材：</b>排骨1斤、山药1根、姜3片、枸杞、盐</div>
+  <div class="rp">
+    <span class="s">① 排骨焯水去血沫；山药戴手套去皮切块泡醋水防氧化</span>
+    <span class="s">② 砂锅加足量水，放排骨和姜片，大火烧开转小火炖40分钟</span>
+    <span class="s">③ 下山药再炖20分钟至绵软，加枸杞和盐。加盐前盛出宝宝份</span>
+  </div>
+  <div class="baby-tip"><b>👶</b> 山药碾泥做辅食①；排骨肉撕极碎少量可入辅食②。</div>
+</div>
+
+<div class="dish">
+  <div class="dh"><span class="dn">② 东坡肉（浙菜）</span><span class="tag t-big">大菜</span><span class="tag t-share">👶猪肉</span></div>
+  <div class="ing"><b>食材：</b>五花肉1.5斤、姜4片、葱段大量、黄酒200ml、生抽3勺、老抽1勺、冰糖30g</div>
+  <div class="rp">
+    <span class="s">① 五花肉切5cm方块焯水；砂锅底铺葱姜</span>
+    <span class="s">② 肉皮朝下码入砂锅，加冰糖生抽老抽黄酒（不加一滴水）</span>
+    <span class="s">③ 大火烧开转最小火炖2小时，翻面使皮朝上再炖30分钟</span>
+  </div>
+  <div class="baby-tip"><b>👶</b> 调味前取1小块白肉（20g）蒸烂碾碎做辅食②蛋白。</div>
+</div>
+
+<div class="dish">
+  <div class="dh"><span class="dn">③ 辣椒炒肉</span><span class="tag t-spicy">辣</span><span class="tag t-share">👶猪肉</span></div>
+  <div class="ing"><b>食材：</b>猪前腿肉200g、螺丝椒200g、蒜3瓣、生抽、淀粉</div>
+  <div class="rp"><span class="s">肉片加生抽淀粉腌10分钟；辣椒干煸至虎皮盛出；少油大火炒肉至变色，加蒜末辣椒翻匀淋生抽</span></div>
+  <div class="baby-tip"><b>👶</b> 腌前切几片生肉蒸熟打泥（15g）入辅食②。</div>
+</div>
+
+<div class="dish">
+  <div class="dh"><span class="dn">④ 清炒山药</span><span class="tag t-share">👶共用</span><span class="tag t-veg">素</span></div>
+  <div class="ing"><b>食材：</b>山药1根、蒜2瓣、盐、白醋</div>
+  <div class="rp"><span class="s">山药去皮切菱形片泡醋水；热油爆蒜末，下山药大火翻炒2分钟至断生，加盐淋几滴醋出锅</span></div>
+</div>
+
+<div class="dish">
+  <div class="dh"><span class="dn">⑤ 蒜蓉丝瓜</span><span class="tag t-veg">素</span></div>
+  <div class="ing"><b>食材：</b>丝瓜1根、蒜3瓣、盐</div>
+  <div class="rp"><span class="s">丝瓜去皮切滚刀块；热油爆蒜末，下丝瓜翻炒2分钟至微软出水，加盐出锅</span></div>
+</div>
+
+<div class="dish">
+  <div class="dh"><span class="dn">⑥ 蒜蓉空心菜</span><span class="tag t-leaf">叶菜</span></div>
+  <div class="ing"><b>食材：</b>空心菜1把、蒜5瓣、盐</div>
+  <div class="rp"><span class="s">梗叶分开切段；热油爆蒜末，先下梗翻炒30秒再下叶，大火炒至断生加盐</span></div>
+</div>
+
+<div class="dish">
+  <div class="dh"><span class="dn">⑦ 芹菜炒香干</span><span class="tag t-veg">素</span></div>
+  <div class="ing"><b>食材：</b>芹菜1把、香干3块、蒜2瓣、生抽、盐</div>
+  <div class="rp"><span class="s">芹菜切段、香干切条；热油先炒香干至微黄盛出，下芹菜大火翻炒1分钟，回锅加生抽盐</span></div>
+</div>
+
+<div class="dish">
+  <div class="dh"><span class="dn">⑧ 南瓜浓汤</span><span class="tag t-soup">汤</span><span class="tag t-share">👶南瓜</span></div>
+  <div class="ing"><b>食材：</b>南瓜半个、清水</div>
+  <div class="rp"><span class="s">南瓜去皮切块蒸20分钟至烂，加适量开水打成浓汤。加盐前盛出宝宝份</span></div>
+  <div class="baby-tip"><b>👶</b> 直接取未调味南瓜浓汤（20-30g）做辅食②主食。</div>
+</div>
+</div>
+
+<div class="meal">
+<div class="meal-title">🌙 晚餐 <small>（↻大菜+新菜）</small></div>
+
+<div class="dish">
+  <div class="dh"><span class="dn">↻ 山药炖排骨</span><span class="tag t-left">↻剩</span><span class="tag t-big">大菜</span></div>
+  <div class="left-note">连汤加热至沸腾或回蒸15分钟。</div>
+</div>
+
+<div class="dish">
+  <div class="dh"><span class="dn">↻ 东坡肉</span><span class="tag t-left">↻剩</span><span class="tag t-big">大菜</span></div>
+  <div class="left-note">隔夜更入味，可加白煮蛋一起卤变卤蛋。</div>
+</div>
+
+<div class="dish">
+  <div class="dh"><span class="dn">西红柿炒鸡蛋</span><span class="tag t-egg">蛋</span></div>
+  <div class="ing"><b>食材：</b>西红柿2个、鸡蛋4个、葱花、盐、糖</div>
+  <div class="rp"><span class="s">鸡蛋炒半凝盛出；西红柿炒出汁加糖盐，回锅鸡蛋翻匀撒葱花</span></div>
+</div>
+
+<div class="dish">
+  <div class="dh"><span class="dn">蒜炒小白菜</span><span class="tag t-leaf">叶菜</span></div>
+  <div class="ing"><b>食材：</b>小白菜1把、蒜3瓣、盐</div>
+  <div class="rp"><span class="s">小白菜洗净切段；热油爆蒜末，下菜大火翻炒30秒至断生，加盐出锅</span></div>
+</div>
+
+<div class="dish">
+  <div class="dh"><span class="dn">蒸南瓜</span><span class="tag t-share">👶南瓜</span><span class="tag t-veg">素</span></div>
+  <div class="ing"><b>食材：</b>南瓜半个</div>
+  <div class="rp"><span class="s">切块大火蒸20分钟至软烂</span></div>
+  <div class="baby-tip"><b>👶</b> 碾泥做辅食②主食（20-30g）。</div>
+</div>
+</div>
+
+<div class="baby-sec">
+<div class="meal-title">👶 宝宝辅食（D1 · 山药排敏第1天 + 肉类策略1：加油）</div>
+<div class="bm"><b>辅食① 中午12:10（奶后）：</b><b>山药泥</b> 2-3勺（10-15g）（直接喂）<br>→ 戴手套去皮切丁，蒸15分钟至软烂碾泥（保留黏液），直接喂</div>
+<div class="bm"><b>辅食② 下午醒来后：</b>南瓜泥（20-30g）+ 猪肉泥（20-30g，加油）+ 青菜碎（20-25g）<br>→ 南瓜蒸熟碾泥作为主食；猪肉泥里加1小勺牛油果油一起打；青菜焯水30秒切碎末</div>
+<div class="bm"><b>手指食物：</b>蒸红薯条 + 面粉棒</div>
+</div>
+</div>
+
+<!-- ===================== 周二：山药日（D2） ===================== -->
+<div class="day d2">
+<div class="day-head">
+  <span>周二 · 山药日（D2）</span>
+  <span class="share-badge">👶 共用：山药 + 红薯 + 猪肉 + 冬瓜</span>
+</div>
+
+<div class="shop-inline">
+  <div class="sd-title">🛒 今日采购</div>
+  <div class="si-wrap">
+    <span class="si">排骨1.5斤+300g（汤用）</span>
+    <span class="si">整鸭1只（约3斤）</span>
+    <span class="si b">山药1根</span>
+    <span class="si b">红薯2个</span>
+    <span class="si b">冬瓜1/4个</span>
+    <span class="si">螺丝椒300g</span>
+    <span class="si">猪里脊150g</span>
+    <span class="si">油麦菜1把</span>
+    <span class="si b">黄瓜2根</span>
+    <span class="si">西红柿2个</span>
+    <span class="si">鸡蛋4个</span>
+    <span class="si">猪肉末100g</span>
+    <span class="si">干木耳1把</span>
+    <span class="si">蒸肉米粉1包</span>
+    <span class="si">啤酒2罐</span>
+    <span class="si">腐乳1瓶</span>
+  </div>
+</div>
+
+<div class="meal">
+<div class="meal-title">🌅 午餐 <small>（8菜：2大菜+6配菜）</small></div>
+
+<div class="dish">
+  <div class="dh"><span class="dn">① 粉蒸排骨（碗底铺红薯+山药）</span><span class="tag t-big">大菜</span><span class="tag t-share">👶共用</span></div>
+  <div class="ing"><b>食材：</b>排骨1.5斤、蒸肉米粉1包、红薯2个、山药1根、姜末、豆瓣酱、料酒、腐乳汁</div>
+  <div class="rp">
+    <span class="s">① 排骨泡血水30分钟，加豆瓣酱腐乳汁料酒姜末腌30分钟</span>
+    <span class="s">② 倒蒸肉米粉拌匀每块裹粉；红薯山药去皮切块铺碗底，排骨码上</span>
+    <span class="s">③ 大火蒸1小时（高压锅35分钟），出锅撒葱花</span>
+  </div>
+  <div class="baby-tip"><b>👶</b> 碗底红薯山药蒸得最烂，各取20g碾泥；排骨白肉撕碎15g。</div>
+</div>
+
+<div class="dish">
+  <div class="dh"><span class="dn">② 啤酒鸭</span><span class="tag t-big">大菜</span><span class="tag t-spicy">辣</span></div>
+  <div class="ing"><b>食材：</b>整鸭1只（约3斤）、啤酒2罐、姜5片、蒜5瓣、干辣椒8个、八角2个、桂皮、豆瓣酱2勺、生抽3勺、老抽1勺、冰糖20g</div>
+  <div class="rp">
+    <span class="s">① 鸭剁块焯水；不放油中火煸出鸭油至表皮微黄</span>
+    <span class="s">② 加姜蒜干辣椒八角桂皮炒香，豆瓣酱炒出红油</span>
+    <span class="s">③ 倒生抽老抽冰糖翻炒上色，倒啤酒+开水没过鸭肉</span>
+    <span class="s">④ 炖1.5-2小时（高压锅45分钟），大火收汁</span>
+  </div>
+</div>
+
+<div class="dish">
+  <div class="dh"><span class="dn">③ 虎皮青椒</span><span class="tag t-spicy">辣</span></div>
+  <div class="ing"><b>食材：</b>螺丝椒300g、蒜3瓣、豆豉1勺、生抽、醋</div>
+  <div class="rp"><span class="s">辣椒拍扁去蒂，不放油干煸至虎皮盛出；少油爆香蒜末豆豉，回锅加生抽醋翻匀</span></div>
+</div>
+
+<div class="dish">
+  <div class="dh"><span class="dn">④ 西红柿炒鸡蛋</span><span class="tag t-egg">蛋</span></div>
+  <div class="ing"><b>食材：</b>西红柿2个、鸡蛋4个、葱花、盐、糖</div>
+  <div class="rp"><span class="s">鸡蛋炒半凝盛出；西红柿炒出汁加糖盐，回锅鸡蛋翻匀撒葱花</span></div>
+</div>
+
+<div class="dish">
+  <div class="dh"><span class="dn">⑤ 木耳炒肉片</span><span class="tag t-meat">荤</span></div>
+  <div class="ing"><b>食材：</b>干木耳1把、猪里脊150g、蒜2瓣、生抽、淀粉</div>
+  <div class="rp"><span class="s">木耳泡发撕小朵；肉片加生抽淀粉腌好；炒肉至变色盛出；下木耳翻炒2分钟回锅加生抽盐</span></div>
+</div>
+
+<div class="dish">
+  <div class="dh"><span class="dn">⑥ 凉拌黄瓜</span><span class="tag t-share">👶黄瓜</span><span class="tag t-veg">素</span></div>
+  <div class="ing"><b>食材：</b>黄瓜2根、蒜末、生抽、醋、辣椒油、盐</div>
+  <div class="rp"><span class="s">黄瓜拍碎切段加盐腌5分钟倒水；蒜末生抽醋辣椒油调汁浇上</span></div>
+  <div class="baby-tip"><b>👶</b> 黄瓜去皮去籽碾泥（20-25g）不调味。</div>
+</div>
+
+<div class="dish">
+  <div class="dh"><span class="dn">⑦ 蒜炒油麦菜</span><span class="tag t-leaf">叶菜</span></div>
+  <div class="ing"><b>食材：</b>油麦菜1把、蒜3瓣、盐</div>
+  <div class="rp"><span class="s">油麦菜洗净切段；热油爆蒜末，下菜大火翻炒至叶片塌软，加盐出锅</span></div>
+</div>
+
+<div class="dish">
+  <div class="dh"><span class="dn">⑧ 冬瓜排骨汤</span><span class="tag t-soup">汤</span><span class="tag t-share">👶冬瓜</span></div>
+  <div class="ing"><b>食材：</b>排骨300g、冬瓜1/4个、姜3片、盐</div>
+  <div class="rp"><span class="s">排骨焯水炖40分钟，加冬瓜块再炖20分钟至透明</span></div>
+  <div class="baby-tip"><b>👶</b> 清汤煮粥 + 冬瓜碾泥（20-25g）。</div>
+</div>
+</div>
+
+<div class="meal">
+<div class="meal-title">🌙 晚餐</div>
+
+<div class="dish">
+  <div class="dh"><span class="dn">↻ 粉蒸排骨（回蒸）</span><span class="tag t-left">↻剩</span><span class="tag t-big">大菜</span></div>
+  <div class="left-note">回蒸10分钟比微波好，碗底红薯更绵软。</div>
+</div>
+
+<div class="dish">
+  <div class="dh"><span class="dn">↻ 啤酒鸭</span><span class="tag t-left">↻剩</span><span class="tag t-big">大菜</span></div>
+  <div class="left-note">鸭肉越炖越入味，可加白煮蛋卤。</div>
+</div>
+
+<div class="dish">
+  <div class="dh"><span class="dn">猪肉末蒸水蛋</span><span class="tag t-meat">荤</span></div>
+  <div class="ing"><b>食材：</b>鸡蛋4个、猪肉末100g、葱花、生抽、香油</div>
+  <div class="rp"><span class="s">蛋液加1.5倍温水过筛；肉末加生抽炒散铺在蛋液上；中火蒸12分钟淋香油</span></div>
+</div>
+
+<div class="dish">
+  <div class="dh"><span class="dn">蒜炒油麦菜</span><span class="tag t-leaf">叶菜</span></div>
+  <div class="ing"><b>食材：</b>油麦菜1把、蒜3瓣、盐</div>
+  <div class="rp"><span class="s">同午餐做法</span></div>
+</div>
+
+<div class="dish">
+  <div class="dh"><span class="dn">蒸红薯</span><span class="tag t-share">👶红薯</span><span class="tag t-veg">素</span></div>
+  <div class="ing"><b>食材：</b>红薯1个</div>
+  <div class="rp"><span class="s">切块大火蒸20分钟至软烂</span></div>
+  <div class="baby-tip"><b>👶</b> 碾泥做辅食②主食（20-30g）。</div>
+</div>
+</div>
+
+<div class="baby-sec">
+<div class="meal-title">👶 宝宝辅食（D2 · 山药排敏第2天 + 肉类策略1续）</div>
+<div class="bm"><b>辅食① 中午12:10（奶后）：</b>山药泥 4-5勺（20-25g）（加量）<br>→ 同D1做法：戴手套去皮切丁，蒸15分钟至软烂碾泥（保留黏液）</div>
+<div class="bm"><b>辅食② 下午醒来后：</b>红薯（20-30g）+ 猪肉泥（20-30g，加油）+ 冬瓜泥（20-25g）<br>→ 红薯蒸熟碾泥作为主食；猪肉泥加油；冬瓜蒸熟碾泥</div>
+<div class="bm"><b>手指食物：</b>蒸南瓜条 + 面粉棒</div>
+</div>
+</div>
+
+<!-- ===================== 周三：山药日（D3） ===================== -->
+<div class="day d3">
+<div class="day-head">
+  <span>周三 · 山药日（D3）</span>
+  <span class="share-badge">👶 共用：猪肉 + 青菜</span>
+</div>
+
+<div class="shop-inline">
+  <div class="sd-title">🛒 今日采购</div>
+  <div class="si-wrap">
+    <span class="si">五花肉2斤</span>
+    <span class="si">猪里脊300g</span>
+    <span class="si b">西葫芦2个</span>
+    <span class="si">豆干4块</span>
+    <span class="si">苋菜1把</span>
+    <span class="si">空心菜1把</span>
+    <span class="si">绿豆芽300g</span>
+    <span class="si">韭菜1小把</span>
+    <span class="si">茄子2根</span>
+    <span class="si b">青菜1把</span>
+    <span class="si">鸡蛋5个</span>
+    <span class="si b">红薯1个</span>
+    <span class="si">猪肉末150g</span>
+  </div>
+</div>
+
+<div class="meal">
+<div class="meal-title">🌅 午餐 <small>（8菜：2大菜+6配菜）</small></div>
+
+<div class="dish">
+  <div class="dh"><span class="dn">① 红烧肉（加豆干）</span><span class="tag t-big">大菜</span><span class="tag t-share">👶猪肉</span></div>
+  <div class="ing"><b>食材：</b>五花肉2斤、豆干4块、姜4片、葱段、八角2个、桂皮、冰糖25g、生抽3勺、老抽1勺、料酒2勺</div>
+  <div class="rp">
+    <span class="s">① 五花肉切3cm块焯水；豆干切厚片</span>
+    <span class="s">② 少油小火炒化冰糖至琥珀色，下肉块翻面上色</span>
+    <span class="s">③ 加姜葱八角桂皮炒香，倒生抽老抽料酒，加开水炖1小时</span>
+    <span class="s">④ 下豆干再炖20分钟，大火收汁</span>
+  </div>
+  <div class="baby-tip"><b>👶</b> 调味前取白肉20g蒸烂碾碎做辅食②蛋白。</div>
+</div>
+
+<div class="dish">
+  <div class="dh"><span class="dn">② 糖醋里脊（鲁菜）</span><span class="tag t-big">大菜</span><span class="tag t-share">👶猪肉</span></div>
+  <div class="ing"><b>食材：</b>猪里脊300g、淀粉80g、鸡蛋1个、番茄酱3勺、白醋3勺、白糖2勺、生抽1勺、料酒、盐</div>
+  <div class="rp">
+    <span class="s">① 里脊切粗条，加盐料酒腌15分钟；淀粉+蛋+少许油调糊</span>
+    <span class="s">② 里脊裹糊，180°C油炸至金黄捞出；升高油温复炸30秒至酥脆</span>
+    <span class="s">③ 另起锅加番茄酱白醋白糖生抽和半碗水烧开，倒入炸好的里脊翻裹均匀</span>
+  </div>
+</div>
+
+<div class="dish">
+  <div class="dh"><span class="dn">③ 西葫芦炒肉片</span><span class="tag t-meat">荤</span></div>
+  <div class="ing"><b>食材：</b>西葫芦1个、猪里脊150g、蒜2瓣、生抽、淀粉</div>
+  <div class="rp"><span class="s">肉片腌好；西葫芦切半圆片；炒肉至变色盛出；下西葫芦炒软回锅加生抽</span></div>
+</div>
+
+<div class="dish">
+  <div class="dh"><span class="dn">④ 蒜蓉苋菜</span><span class="tag t-leaf">叶菜</span></div>
+  <div class="ing"><b>食材：</b>苋菜1把、蒜4瓣、盐</div>
+  <div class="rp"><span class="s">苋菜洗净切段；热油爆蒜末，下苋菜大火翻炒至软烂出红汤，加盐出锅</span></div>
+</div>
+
+<div class="dish">
+  <div class="dh"><span class="dn">⑤ 清炒豆芽</span><span class="tag t-veg">素</span></div>
+  <div class="ing"><b>食材：</b>绿豆芽300g、韭菜1小把、蒜2瓣、醋、盐</div>
+  <div class="rp"><span class="s">豆芽洗净沥干；热油爆蒜末，下豆芽大火翻炒1分钟，加韭菜段淋醋加盐出锅</span></div>
+</div>
+
+<div class="dish">
+  <div class="dh"><span class="dn">⑥ 肉末茄子</span><span class="tag t-meat">荤</span></div>
+  <div class="ing"><b>食材：</b>茄子2根、猪肉末150g、蒜3瓣、豆瓣酱1勺、生抽</div>
+  <div class="rp"><span class="s">茄子切条蒸10分钟至软；炒散肉末加豆瓣酱蒜末炒香，放入茄子加少许水焖2分钟收汁</span></div>
+</div>
+
+<div class="dish">
+  <div class="dh"><span class="dn">⑦ 蒜蓉空心菜</span><span class="tag t-leaf">叶菜</span></div>
+  <div class="ing"><b>食材：</b>空心菜1把、蒜5瓣、盐</div>
+  <div class="rp"><span class="s">梗叶分开切段；热油爆蒜末，先梗后叶大火快炒加盐</span></div>
+</div>
+
+<div class="dish">
+  <div class="dh"><span class="dn">⑧ 西红柿蛋花汤</span><span class="tag t-soup">汤</span></div>
+  <div class="ing"><b>食材：</b>西红柿1个、鸡蛋1个、葱花、盐、香油</div>
+  <div class="rp"><span class="s">西红柿切丁炒出汁加水煮开，淋蛋液搅成蛋花，加盐香油葱花</span></div>
+</div>
+</div>
+
+<div class="meal">
+<div class="meal-title">🌙 晚餐</div>
+
+<div class="dish">
+  <div class="dh"><span class="dn">↻ 红烧肉</span><span class="tag t-left">↻剩</span><span class="tag t-big">大菜</span></div>
+  <div class="left-note">可加卤蛋一起热。</div>
+</div>
+
+<div class="dish">
+  <div class="dh"><span class="dn">↻ 糖醋里脊</span><span class="tag t-left">↻剩</span><span class="tag t-big">大菜</span></div>
+  <div class="left-note">回锅小火加热防回软，或烤箱180°C回烤5分钟。</div>
+</div>
+
+<div class="dish">
+  <div class="dh"><span class="dn">西葫芦炒蛋</span><span class="tag t-egg">蛋</span></div>
+  <div class="ing"><b>食材：</b>西葫芦1个、鸡蛋3个、蒜、盐</div>
+  <div class="rp"><span class="s">西葫芦切片；鸡蛋炒半凝盛出；下西葫芦炒软回锅加盐</span></div>
+</div>
+
+<div class="dish">
+  <div class="dh"><span class="dn">蒜炒油麦菜</span><span class="tag t-leaf">叶菜</span></div>
+  <div class="ing"><b>食材：</b>油麦菜1把、蒜3瓣、盐</div>
+  <div class="rp"><span class="s">油麦菜洗净切段；热油爆蒜末，大火翻炒至叶片塌软加盐</span></div>
+</div>
+
+<div class="dish">
+  <div class="dh"><span class="dn">蒸红薯</span><span class="tag t-share">👶红薯</span><span class="tag t-veg">素</span></div>
+  <div class="ing"><b>食材：</b>红薯1个</div>
+  <div class="rp"><span class="s">切块大火蒸20分钟</span></div>
+</div>
+</div>
+
+<div class="baby-sec">
+<div class="meal-title">👶 宝宝辅食（D3 · 山药排敏第3天 + 肉类策略2：换梅花肉）</div>
+<div class="bm"><b>辅食① 中午12:10（奶后）：</b>山药泥 半份+（6-8勺，30-40g）<br>→ 同D1做法，给到宝宝想吃的量</div>
+<div class="bm"><b>辅食② 下午醒来后：</b>小碎面（干重10-15g，如面粉已排敏）+ 梅花肉泥（20-30g）+ 青菜碎（20-25g）<br>→ 碎面煮至筷子一夹就断剪短段；用梅花肉（猪肩）蒸熟打泥；青菜焯水切碎。如面粉未通过，用米粉（干粉10-15g）替代碎面</div>
+<div class="bm"><b>手指食物：</b>蒸红薯条 + 面粉棒</div>
+</div>
+</div>
+
+<!-- ===================== 周四：豌豆日（D4） ===================== -->
+<div class="day d4">
+<div class="day-head">
+  <span>周四 · 豌豆日（D4）</span>
+  <span class="share-badge">👶 共用：豌豆 + 冬瓜 + 猪肉</span>
+</div>
+
+<div class="shop-inline">
+  <div class="sd-title">🛒 今日采购</div>
+  <div class="si-wrap">
+    <span class="si">整鸭1只（约3斤）</span>
+    <span class="si">鸡腿肉400g</span>
+    <span class="si b">豌豆300g（鲜）</span>
+    <span class="si">猪肉末100g</span>
+    <span class="si">猪里脊150g</span>
+    <span class="si">老豆腐1块</span>
+    <span class="si">生菜1把</span>
+    <span class="si">螺丝椒200g</span>
+    <span class="si b">冬瓜1/4个</span>
+    <span class="si">茼蒿1把</span>
+    <span class="si">西红柿1个</span>
+    <span class="si">鸡蛋3个</span>
+    <span class="si">啤酒2罐</span>
+    <span class="si">干香菇6朵</span>
+  </div>
+</div>
+
+<div class="meal">
+<div class="meal-title">🌅 午餐 <small>（8菜：2大菜+6配菜）</small></div>
+
+<div class="dish">
+  <div class="dh"><span class="dn">① 啤酒鸭（川菜）</span><span class="tag t-big">大菜</span><span class="tag t-spicy">辣</span></div>
+  <div class="ing"><b>食材：</b>整鸭1只、啤酒2罐、姜5片、蒜5瓣、干辣椒8个、八角2个、桂皮、豆瓣酱2勺、生抽3勺、老抽1勺、冰糖20g</div>
+  <div class="rp">
+    <span class="s">① 鸭剁块焯水；不放油中火煸出鸭油至表皮微黄</span>
+    <span class="s">② 加姜蒜干辣椒八角桂皮炒香，豆瓣酱炒出红油</span>
+    <span class="s">③ 倒生抽老抽冰糖翻炒上色，倒啤酒+开水没过鸭肉</span>
+    <span class="s">④ 炖1.5-2小时（高压锅45分钟），大火收汁</span>
+  </div>
+</div>
+
+<div class="dish">
+  <div class="dh"><span class="dn">② 黄焖鸡（鲁菜）</span><span class="tag t-big">大菜</span></div>
+  <div class="ing"><b>食材：</b>鸡腿肉400g、干香菇6朵（泡发）、青椒2个、姜3片、蒜3瓣、豆瓣酱1勺、生抽2勺、老抽半勺、冰糖10g、料酒</div>
+  <div class="rp">
+    <span class="s">① 鸡腿切块焯水；香菇泡发切片（泡香菇水留着）</span>
+    <span class="s">② 少油煎鸡块至两面金黄，加姜蒜豆瓣酱炒香</span>
+    <span class="s">③ 加生抽老抽冰糖料酒，倒香菇水没过食材，炖30分钟</span>
+    <span class="s">④ 下香菇和青椒再炖5分钟，大火收汁</span>
+  </div>
+</div>
+
+<div class="dish">
+  <div class="dh"><span class="dn">③ 豌豆炒肉末</span><span class="tag t-share">👶豌豆</span><span class="tag t-meat">荤</span></div>
+  <div class="ing"><b>食材：</b>鲜豌豆200g、猪肉末100g、蒜2瓣、生抽、盐</div>
+  <div class="rp"><span class="s">豌豆焯水2分钟；炒散肉末至微焦盛出；下豌豆翻炒1分钟，回锅加生抽盐</span></div>
+  <div class="baby-tip"><b>👶</b> 取豌豆蒸10分钟碾泥（10-15g）做辅食①。</div>
+</div>
+
+<div class="dish">
+  <div class="dh"><span class="dn">④ 家常豆腐</span><span class="tag t-veg">素</span></div>
+  <div class="ing"><b>食材：</b>老豆腐1块、青红椒半个、蒜2瓣、豆瓣酱1勺、生抽</div>
+  <div class="rp"><span class="s">豆腐切厚片煎至两面金黄盛出；炒豆瓣酱蒜末加半碗水，放回豆腐焖2分钟收汁</span></div>
+</div>
+
+<div class="dish">
+  <div class="dh"><span class="dn">⑤ 蒜炒生菜</span><span class="tag t-leaf">叶菜</span></div>
+  <div class="ing"><b>食材：</b>生菜1把、蒜4瓣、蚝油</div>
+  <div class="rp"><span class="s">生菜洗净撕大块；热油爆蒜末，下生菜大火翻炒10秒至刚断生，淋蚝油翻匀立即出锅（炒过头会变苦）</span></div>
+</div>
+
+<div class="dish">
+  <div class="dh"><span class="dn">⑥ 虎皮青椒</span><span class="tag t-spicy">辣</span></div>
+  <div class="ing"><b>食材：</b>螺丝椒200g、蒜3瓣、豆豉1勺、生抽、醋</div>
+  <div class="rp"><span class="s">辣椒拍扁干煸至虎皮盛出；爆香蒜末豆豉，回锅加生抽醋翻匀</span></div>
+</div>
+
+<div class="dish">
+  <div class="dh"><span class="dn">⑦ 蒜炒茼蒿</span><span class="tag t-leaf">叶菜</span></div>
+  <div class="ing"><b>食材：</b>茼蒿1把、蒜3瓣、盐</div>
+  <div class="rp"><span class="s">茼蒿洗净切段；热油爆蒜末，下茼蒿大火翻炒至断生，加盐出锅</span></div>
+</div>
+
+<div class="dish">
+  <div class="dh"><span class="dn">⑧ 冬瓜排骨汤</span><span class="tag t-soup">汤</span><span class="tag t-share">👶冬瓜</span></div>
+  <div class="ing"><b>食材：</b>排骨300g、冬瓜1/4个、姜3片、盐</div>
+  <div class="rp"><span class="s">排骨焯水炖40分钟，加冬瓜块再炖20分钟至透明</span></div>
+  <div class="baby-tip"><b>👶</b> 清汤煮粥 + 冬瓜碾泥（20-25g）。</div>
+</div>
+</div>
+
+<div class="meal">
+<div class="meal-title">🌙 晚餐</div>
+
+<div class="dish">
+  <div class="dh"><span class="dn">↻ 啤酒鸭</span><span class="tag t-left">↻剩</span><span class="tag t-big">大菜</span></div>
+  <div class="left-note">鸭肉隔夜更入味。</div>
+</div>
+
+<div class="dish">
+  <div class="dh"><span class="dn">↻ 黄焖鸡</span><span class="tag t-left">↻剩</span><span class="tag t-big">大菜</span></div>
+  <div class="left-note">加热至沸腾，汤汁更浓郁。</div>
+</div>
+
+<div class="dish">
+  <div class="dh"><span class="dn">西红柿炒鸡蛋</span><span class="tag t-egg">蛋</span></div>
+  <div class="ing"><b>食材：</b>西红柿1个、鸡蛋3个、葱花、盐、糖</div>
+  <div class="rp"><span class="s">鸡蛋炒半凝盛出；西红柿炒出汁加糖盐，回锅翻匀撒葱花</span></div>
+</div>
+
+<div class="dish">
+  <div class="dh"><span class="dn">蒜炒生菜</span><span class="tag t-leaf">叶菜</span></div>
+  <div class="ing"><b>食材：</b>生菜1把、蒜4瓣、蚝油</div>
+  <div class="rp"><span class="s">同午餐做法</span></div>
+</div>
+</div>
+
+<div class="baby-sec">
+<div class="meal-title">👶 宝宝辅食（D4 · 豌豆排敏第1天 + 肉类策略2续）</div>
+<div class="bm"><b>辅食① 中午12:10（奶后）：</b><b>豌豆泥</b> 2-3勺（10-15g）（直接喂）<br>→ 豌豆蒸10分钟至软烂，碾泥或料理棒打泥</div>
+<div class="bm"><b>辅食② 下午醒来后：</b>米粉（干粉10-15g）+ 梅花肉泥（20-30g）+ 冬瓜泥（20-25g）<br>→ 米粉冲调挂勺不滴落；梅花肉继续；冬瓜蒸熟碾泥</div>
+<div class="bm"><b>手指食物：</b>蒸南瓜条 + 面粉棒</div>
+</div>
+</div>
+
+<!-- ===================== 周五：豌豆日（D5） ===================== -->
+<div class="day d5">
+<div class="day-head">
+  <span>周五 · 豌豆日（D5）</span>
+  <span class="share-badge">👶 共用：豌豆 + 猪肉 + 黄瓜</span>
+</div>
+
+<div class="shop-inline">
+  <div class="sd-title">🛒 今日采购</div>
+  <div class="si-wrap">
+    <span class="si">五花肉1.5斤</span>
+    <span class="si">排骨1.5斤+300g</span>
+    <span class="si b">豌豆200g（鲜）</span>
+    <span class="si">猪里脊150g</span>
+    <span class="si b">黄瓜2根</span>
+    <span class="si b">冬瓜1/4个</span>
+    <span class="si">螺丝椒200g</span>
+    <span class="si">空心菜1把</span>
+    <span class="si">芹菜1把</span>
+    <span class="si">香干3块</span>
+    <span class="si">丝瓜1根</span>
+    <span class="si">西红柿2个</span>
+    <span class="si">鸡蛋3个</span>
+  </div>
+</div>
+
+<div class="meal">
+<div class="meal-title">🌅 午餐 <small>（8菜：2大菜+6配菜）</small></div>
+
+<div class="dish">
+  <div class="dh"><span class="dn">① 红烧肉（加豆干）</span><span class="tag t-big">大菜</span><span class="tag t-share">👶猪肉</span></div>
+  <div class="ing"><b>食材：</b>五花肉1.5斤、豆干4块、姜4片、葱段、八角2个、桂皮、冰糖25g、生抽3勺、老抽1勺、料酒2勺</div>
+  <div class="rp">
+    <span class="s">① 五花肉切3cm块焯水；豆干切厚片</span>
+    <span class="s">② 炒冰糖上色，加姜葱八角桂皮炒香，倒生抽老抽料酒</span>
+    <span class="s">③ 加开水炖1小时，下豆干再炖20分钟收汁</span>
+  </div>
+  <div class="baby-tip"><b>👶</b> 调味前取白肉20g蒸烂碾碎做辅食②蛋白。</div>
+</div>
+
+<div class="dish">
+  <div class="dh"><span class="dn">② 糖醋排骨（苏菜）</span><span class="tag t-big">大菜</span></div>
+  <div class="ing"><b>食材：</b>排骨1.5斤、冰糖30g、镇江香醋3勺、生抽2勺、料酒、番茄酱2勺、姜3片、白芝麻</div>
+  <div class="rp">
+    <span class="s">① 排骨焯水；炒冰糖至琥珀色，下排骨翻炒上色</span>
+    <span class="s">② 加姜料酒生抽番茄酱，加开水没过排骨炖50分钟</span>
+    <span class="s">③ 加醋大火收汁至浓稠裹满排骨，撒白芝麻</span>
+  </div>
+</div>
+
+<div class="dish">
+  <div class="dh"><span class="dn">③ 清炒豌豆</span><span class="tag t-share">👶豌豆</span><span class="tag t-veg">素</span></div>
+  <div class="ing"><b>食材：</b>鲜豌豆200g、蒜2瓣、盐、少许糖</div>
+  <div class="rp"><span class="s">豌豆焯水2分钟沥干；热油爆蒜末，下豌豆大火翻炒1分钟，加盐和少许糖提鲜</span></div>
+  <div class="baby-tip"><b>👶</b> 取豌豆碾泥做辅食①。</div>
+</div>
+
+<div class="dish">
+  <div class="dh"><span class="dn">④ 蒜蓉丝瓜</span><span class="tag t-veg">素</span></div>
+  <div class="ing"><b>食材：</b>丝瓜1根、蒜3瓣、盐</div>
+  <div class="rp"><span class="s">丝瓜去皮切滚刀块；热油爆蒜末，下丝瓜翻炒2分钟至微软出水，加盐</span></div>
+</div>
+
+<div class="dish">
+  <div class="dh"><span class="dn">⑤ 蒜蓉空心菜</span><span class="tag t-leaf">叶菜</span></div>
+  <div class="ing"><b>食材：</b>空心菜1把、蒜5瓣、盐</div>
+  <div class="rp"><span class="s">梗叶分开切段；热油爆蒜末，先梗后叶大火快炒加盐</span></div>
+</div>
+
+<div class="dish">
+  <div class="dh"><span class="dn">⑥ 虎皮青椒</span><span class="tag t-spicy">辣</span></div>
+  <div class="ing"><b>食材：</b>螺丝椒200g、蒜3瓣、豆豉1勺、生抽、醋</div>
+  <div class="rp"><span class="s">辣椒拍扁干煸虎皮盛出；爆香蒜末豆豉，回锅加生抽醋翻匀</span></div>
+</div>
+
+<div class="dish">
+  <div class="dh"><span class="dn">⑦ 芹菜炒香干</span><span class="tag t-veg">素</span></div>
+  <div class="ing"><b>食材：</b>芹菜1把、香干3块、蒜2瓣、生抽、盐</div>
+  <div class="rp"><span class="s">芹菜切段、香干切条；热油先炒香干至微黄盛出，下芹菜大火翻炒1分钟回锅加生抽盐</span></div>
+</div>
+
+<div class="dish">
+  <div class="dh"><span class="dn">⑧ 冬瓜排骨汤</span><span class="tag t-soup">汤</span><span class="tag t-share">👶冬瓜</span></div>
+  <div class="ing"><b>食材：</b>排骨300g、冬瓜1/4个、姜3片、盐</div>
+  <div class="rp"><span class="s">排骨焯水炖40分钟，加冬瓜块炖20分钟至透明</span></div>
+  <div class="baby-tip"><b>👶</b> 清汤煮粥 + 冬瓜碾泥。</div>
+</div>
+</div>
+
+<div class="meal">
+<div class="meal-title">🌙 晚餐</div>
+
+<div class="dish">
+  <div class="dh"><span class="dn">↻ 红烧肉</span><span class="tag t-left">↻剩</span><span class="tag t-big">大菜</span></div>
+  <div class="left-note">隔夜更入味，可加卤蛋。</div>
+</div>
+
+<div class="dish">
+  <div class="dh"><span class="dn">↻ 糖醋排骨</span><span class="tag t-left">↻剩</span><span class="tag t-big">大菜</span></div>
+  <div class="left-note">加少许水防糊锅，小火慢热。</div>
+</div>
+
+<div class="dish">
+  <div class="dh"><span class="dn">凉拌黄瓜</span><span class="tag t-share">👶黄瓜</span><span class="tag t-veg">素</span></div>
+  <div class="ing"><b>食材：</b>黄瓜2根、蒜末、生抽、醋、辣椒油</div>
+  <div class="rp"><span class="s">黄瓜拍碎切段腌5分钟倒水；调料汁浇上</span></div>
+  <div class="baby-tip"><b>👶</b> 黄瓜去皮去籽碾泥不调味。</div>
+</div>
+
+<div class="dish">
+  <div class="dh"><span class="dn">蒜炒油麦菜</span><span class="tag t-leaf">叶菜</span></div>
+  <div class="ing"><b>食材：</b>油麦菜1把、蒜3瓣、盐</div>
+  <div class="rp"><span class="s">油麦菜洗净切段；热油爆蒜末大火翻炒至塌软加盐</span></div>
+</div>
+
+<div class="dish">
+  <div class="dh"><span class="dn">西红柿炒鸡蛋</span><span class="tag t-egg">蛋</span></div>
+  <div class="ing"><b>食材：</b>西红柿2个、鸡蛋3个、葱花、盐、糖</div>
+  <div class="rp"><span class="s">鸡蛋炒半凝盛出；西红柿炒出汁加糖盐回锅翻匀撒葱花</span></div>
+</div>
+</div>
+
+<div class="baby-sec">
+<div class="meal-title">👶 宝宝辅食（D5 · 豌豆排敏第2天 + 肉类策略3：压力锅）</div>
+<div class="bm"><b>辅食① 中午12:10（奶后）：</b>豌豆泥 4-5勺（20-25g）（加量）<br>→ 同D4做法：豌豆蒸10分钟至软烂，碾泥或料理棒打泥</div>
+<div class="bm"><b>辅食② 下午醒来后：</b>米粉（干粉10-15g）+ 猪肉泥（20-30g，压力锅）+ 黄瓜泥（20-25g）<br>→ 米粉做主食（大米尚未排敏，不可用粥）；猪肉压力锅30-40分钟炖烂打泥；黄瓜去皮去籽碾泥</div>
+<div class="bm"><b>手指食物：</b>蒸红薯条 + 面粉棒</div>
+</div>
+</div>
+
+<!-- ===================== 周六：西葫芦日（D6） ===================== -->
+<div class="day d6">
+<div class="day-head">
+  <span>周六 · 西葫芦日（D6）</span>
+  <span class="share-badge">👶 共用：西葫芦 + 猪肉 + 青菜</span>
+</div>
+
+<div class="shop-inline">
+  <div class="sd-title">🛒 今日采购</div>
+  <div class="si-wrap">
+    <span class="si">鸡腿肉300g</span>
+    <span class="si">五花肉1.5斤</span>
+    <span class="si">猪里脊150g</span>
+    <span class="si b">西葫芦2个</span>
+    <span class="si">鲈鱼1条</span>
+    <span class="si b">西蓝花1个</span>
+    <span class="si">西红柿2个</span>
+    <span class="si">螺丝椒200g</span>
+    <span class="si">生菜1把</span>
+    <span class="si">红薯叶1把</span>
+    <span class="si">梅干菜1包</span>
+    <span class="si">鸡蛋4个</span>
+    <span class="si b">土豆2个</span>
+    <span class="si b">青菜1把</span>
+    <span class="si">啤酒2罐</span>
+    <span class="si b">红薯1个</span>
+  </div>
+</div>
+
+<div class="meal">
+<div class="meal-title">🌅 午餐 <small>（8菜：2大菜+6配菜）</small></div>
+
+<div class="dish">
+  <div class="dh"><span class="dn">① 回锅肉（川菜）</span><span class="tag t-big">大菜</span><span class="tag t-spicy">辣</span><span class="tag t-share">👶猪肉</span></div>
+  <div class="ing"><b>食材：</b>五花肉1斤（带皮二刀肉最佳）、蒜苗4根、青椒2个、豆瓣酱2勺、甜面酱1勺、豆豉、姜3片、料酒</div>
+  <div class="rp">
+    <span class="s">① 整块五花肉冷水下锅加姜料酒煮20分钟至断生，捞出晾凉切薄片</span>
+    <span class="s">② 少油中火煎肉片至卷曲"灯盏窝"，盛出</span>
+    <span class="s">③ 爆香豆瓣酱豆豉甜面酱炒出红油，下蒜苗青椒翻炒，回锅肉片加生抽翻匀</span>
+  </div>
+  <div class="baby-tip"><b>👶</b> 煮好的白肉切一小块（20g）碾碎做辅食②蛋白（不经煎炒调味）。</div>
+</div>
+
+<div class="dish">
+  <div class="dh"><span class="dn">② 葱油鲈鱼（粤菜）</span><span class="tag t-big">大菜</span></div>
+  <div class="ing"><b>食材：</b>鲈鱼1条（约1斤）、葱丝大量、姜丝、蒸鱼豉油2勺、料酒、花生油</div>
+  <div class="rp">
+    <span class="s">① 鲈鱼处理干净划刀，抹料酒腌10分钟</span>
+    <span class="s">② 大火蒸8-10分钟（筷子能轻松穿透），倒掉蒸出的腥水</span>
+    <span class="s">③ 铺上葱姜丝，淋蒸鱼豉油；花生油烧至冒烟浇在葱姜上"滋"一声</span>
+  </div>
+</div>
+
+<div class="dish">
+  <div class="dh"><span class="dn">③ 蒜蓉西葫芦</span><span class="tag t-share">👶西葫芦</span><span class="tag t-veg">素</span></div>
+  <div class="ing"><b>食材：</b>西葫芦1个、蒜4瓣、盐</div>
+  <div class="rp"><span class="s">西葫芦去皮去籽切半圆片；热油爆蒜末，下西葫芦中火翻炒2分钟至微软，加盐出锅</span></div>
+  <div class="baby-tip"><b>👶</b> 同锅蒸/炒时多做一些至软烂，碾碎做辅食①。</div>
+</div>
+
+<div class="dish">
+  <div class="dh"><span class="dn">④ 蒜蓉西蓝花</span><span class="tag t-veg">素</span></div>
+  <div class="ing"><b>食材：</b>西蓝花1个、蒜5瓣、蚝油、盐</div>
+  <div class="rp"><span class="s">西蓝花切小朵焯水2分钟；热油爆蒜末下西蓝花翻炒加蚝油盐</span></div>
+</div>
+
+<div class="dish">
+  <div class="dh"><span class="dn">⑤ 西红柿炒鸡蛋</span><span class="tag t-egg">蛋</span></div>
+  <div class="ing"><b>食材：</b>西红柿2个、鸡蛋4个、葱花、盐、糖</div>
+  <div class="rp"><span class="s">鸡蛋炒半凝盛出；西红柿炒出汁加糖盐，回锅翻匀撒葱花</span></div>
+</div>
+
+<div class="dish">
+  <div class="dh"><span class="dn">⑥ 蒜炒生菜</span><span class="tag t-leaf">叶菜</span></div>
+  <div class="ing"><b>食材：</b>生菜1把、蒜4瓣、蚝油</div>
+  <div class="rp"><span class="s">生菜洗净撕大块；热油爆蒜末大火翻炒10秒至断生，淋蚝油立即出锅</span></div>
+</div>
+
+<div class="dish">
+  <div class="dh"><span class="dn">⑦ 虎皮青椒</span><span class="tag t-spicy">辣</span></div>
+  <div class="ing"><b>食材：</b>螺丝椒200g、蒜3瓣、豆豉1勺、生抽、醋</div>
+  <div class="rp"><span class="s">辣椒拍扁干煸虎皮；爆香蒜末豆豉回锅加生抽醋</span></div>
+</div>
+
+<div class="dish">
+  <div class="dh"><span class="dn">⑧ 冬瓜排骨汤</span><span class="tag t-soup">汤</span></div>
+  <div class="ing"><b>食材：</b>排骨300g、冬瓜1/4个、姜3片、盐</div>
+  <div class="rp"><span class="s">排骨焯水炖40分钟加冬瓜炖20分钟</span></div>
+</div>
+</div>
+
+<div class="meal">
+<div class="meal-title">🌙 晚餐</div>
+
+<div class="dish">
+  <div class="dh"><span class="dn">↻ 回锅肉</span><span class="tag t-left">↻剩</span><span class="tag t-big">大菜</span></div>
+  <div class="left-note">回锅加热即可，蒜苗更入味。</div>
+</div>
+
+<div class="dish">
+  <div class="dh"><span class="dn">↻ 葱油鲈鱼</span><span class="tag t-left">↻剩</span><span class="tag t-big">大菜</span></div>
+  <div class="left-note">建议当餐吃完，隔夜腥味重。如剩可加姜丝回蒸。</div>
+</div>
+
+<div class="dish">
+  <div class="dh"><span class="dn">肉末茄子</span><span class="tag t-meat">荤</span></div>
+  <div class="ing"><b>食材：</b>茄子2根、猪肉末150g、蒜3瓣、豆瓣酱、生抽</div>
+  <div class="rp"><span class="s">茄子切条蒸软；炒散肉末加豆瓣酱蒜末炒香，放入茄子加生抽焖2分钟</span></div>
+</div>
+
+<div class="dish">
+  <div class="dh"><span class="dn">蒜炒红薯叶</span><span class="tag t-leaf">叶菜</span></div>
+  <div class="ing"><b>食材：</b>红薯叶1把、蒜4瓣、盐</div>
+  <div class="rp"><span class="s">红薯叶洗净摘段；热油爆蒜末，下菜大火翻炒至叶片塌软，加盐出锅</span></div>
+</div>
+
+<div class="dish">
+  <div class="dh"><span class="dn">蒸红薯</span><span class="tag t-share">👶红薯</span><span class="tag t-veg">素</span></div>
+  <div class="ing"><b>食材：</b>红薯1个</div>
+  <div class="rp"><span class="s">切块大火蒸20分钟</span></div>
+</div>
+</div>
+
+<div class="baby-sec">
+<div class="meal-title">👶 宝宝辅食（D6 · 西葫芦排敏第1天 + 肉类策略3续）</div>
+<div class="bm"><b>辅食① 中午12:10（奶后）：</b><b>西葫芦泥</b> 2-3勺（10-15g）（直接喂）<br>→ 去皮去籽切丁蒸10分钟碾碎</div>
+<div class="bm"><b>辅食② 下午醒来后：</b>土豆泥（20-30g）+ 猪肉泥（20-30g，压力锅）+ 青菜碎（20-25g）<br>→ 土豆蒸熟碾泥做主食；猪肉继续压力锅做法；青菜焯水切碎</div>
+<div class="bm"><b>手指食物：</b>蒸南瓜条 + 面粉棒</div>
+</div>
+</div>
+
+<!-- ===================== 周日：西葫芦日（D7） ===================== -->
+<div class="day d7">
+<div class="day-head">
+  <span>周日 · 西葫芦日（D7）</span>
+  <span class="share-badge">👶 共用：猪肉 + 西红柿 + 西葫芦</span>
+</div>
+
+<div class="shop-inline">
+  <div class="sd-title">🛒 今日采购</div>
+  <div class="si-wrap">
+    <span class="si">鸡翅中10个</span>
+    <span class="si">牛腩1.5斤</span>
+    <span class="si">猪肉末100g</span>
+    <span class="si">猪里脊150g</span>
+    <span class="si b">土豆2个</span>
+    <span class="si b">西葫芦1个</span>
+    <span class="si b">西红柿2个</span>
+    <span class="si">螺丝椒200g</span>
+    <span class="si">茼蒿1把</span>
+    <span class="si">空心菜1把</span>
+    <span class="si">丝瓜1根</span>
+    <span class="si">鸡蛋4个</span>
+    <span class="si">紫菜1小包</span>
+    <span class="si b">南瓜半个</span>
+  </div>
+</div>
+
+<div class="meal">
+<div class="meal-title">🌅 午餐 <small>（8菜：2大菜+6配菜）</small></div>
+
+<div class="dish">
+  <div class="dh"><span class="dn">① 红烧鸡翅</span><span class="tag t-big">大菜</span></div>
+  <div class="ing"><b>食材：</b>鸡翅中10个、姜3片、蒜3瓣、八角1个、干辣椒2个、生抽2勺、老抽半勺、料酒、冰糖15g</div>
+  <div class="rp">
+    <span class="s">① 鸡翅划刀焯水；少油煎至两面金黄</span>
+    <span class="s">② 加姜蒜八角干辣椒炒香，倒生抽老抽料酒冰糖</span>
+    <span class="s">③ 加开水没过鸡翅炖30分钟，大火收汁</span>
+  </div>
+</div>
+
+<div class="dish">
+  <div class="dh"><span class="dn">② 土豆烧牛腩</span><span class="tag t-big">大菜</span><span class="tag t-share">👶土豆</span></div>
+  <div class="ing"><b>食材：</b>牛腩1.5斤、土豆2个、姜4片、八角2个、桂皮、干辣椒3个、豆瓣酱2勺、生抽3勺、老抽1勺、冰糖15g、料酒2勺</div>
+  <div class="rp">
+    <span class="s">① 牛腩切块焯水；爆香姜八角桂皮干辣椒加豆瓣酱炒红油</span>
+    <span class="s">② 下牛腩翻炒加生抽老抽料酒冰糖；加开水炖1.5小时（高压锅40分钟）</span>
+    <span class="s">③ 土豆切块放入再炖20分钟收汁</span>
+  </div>
+  <div class="baby-tip"><b>👶</b> 土豆取1块蒸泥做辅食②主食（20-30g）。</div>
+</div>
+
+<div class="dish">
+  <div class="dh"><span class="dn">③ 西葫芦炒肉片</span><span class="tag t-share">👶西葫芦</span><span class="tag t-meat">荤</span></div>
+  <div class="ing"><b>食材：</b>西葫芦1个、猪里脊150g、蒜2瓣、生抽、淀粉</div>
+  <div class="rp"><span class="s">肉片腌好；西葫芦切半圆片；炒肉至变色盛出；下西葫芦炒软回锅加生抽</span></div>
+</div>
+
+<div class="dish">
+  <div class="dh"><span class="dn">④ 西红柿炒鸡蛋</span><span class="tag t-share">👶西红柿</span><span class="tag t-egg">蛋</span></div>
+  <div class="ing"><b>食材：</b>西红柿2个、鸡蛋4个、葱花、盐、糖</div>
+  <div class="rp"><span class="s">鸡蛋炒半凝盛出；西红柿炒出汁加糖盐，回锅翻匀撒葱花</span></div>
+  <div class="baby-tip"><b>👶</b> 取西红柿碎（20-25g）直接入辅食②。</div>
+</div>
+
+<div class="dish">
+  <div class="dh"><span class="dn">⑤ 蒜蓉茼蒿</span><span class="tag t-leaf">叶菜</span></div>
+  <div class="ing"><b>食材：</b>茼蒿1把、蒜3瓣、盐</div>
+  <div class="rp"><span class="s">茼蒿洗净切段；热油爆蒜末，下茼蒿大火翻炒至断生加盐</span></div>
+</div>
+
+<div class="dish">
+  <div class="dh"><span class="dn">⑥ 蒜蓉丝瓜</span><span class="tag t-veg">素</span></div>
+  <div class="ing"><b>食材：</b>丝瓜1根、蒜3瓣、盐</div>
+  <div class="rp"><span class="s">丝瓜去皮切滚刀块；热油爆蒜末翻炒2分钟至微软加盐</span></div>
+</div>
+
+<div class="dish">
+  <div class="dh"><span class="dn">⑦ 虎皮青椒</span><span class="tag t-spicy">辣</span></div>
+  <div class="ing"><b>食材：</b>螺丝椒200g、蒜3瓣、豆豉1勺、生抽、醋</div>
+  <div class="rp"><span class="s">辣椒拍扁干煸虎皮；爆香蒜末豆豉回锅加生抽醋</span></div>
+</div>
+
+<div class="dish">
+  <div class="dh"><span class="dn">⑧ 紫菜蛋花汤</span><span class="tag t-soup">汤</span></div>
+  <div class="ing"><b>食材：</b>紫菜1小把、鸡蛋1个、葱花、香油、盐</div>
+  <div class="rp"><span class="s">水烧开放紫菜撕碎，淋蛋液搅成蛋花，加盐香油葱花</span></div>
+</div>
+</div>
+
+<div class="meal">
+<div class="meal-title">🌙 晚餐</div>
+
+<div class="dish">
+  <div class="dh"><span class="dn">↻ 红烧鸡翅</span><span class="tag t-left">↻剩</span><span class="tag t-big">大菜</span></div>
+  <div class="left-note">连汁加热，可加卤蛋。</div>
+</div>
+
+<div class="dish">
+  <div class="dh"><span class="dn">↻ 土豆烧牛腩</span><span class="tag t-left">↻剩</span><span class="tag t-big">大菜</span></div>
+  <div class="left-note">牛腩隔夜更入味，土豆更绵软。</div>
+</div>
+
+<div class="dish">
+  <div class="dh"><span class="dn">蒜蓉空心菜</span><span class="tag t-leaf">叶菜</span></div>
+  <div class="ing"><b>食材：</b>空心菜1把、蒜5瓣、盐</div>
+  <div class="rp"><span class="s">梗叶分开；热油爆蒜末先梗后叶大火快炒加盐</span></div>
+</div>
+
+<div class="dish">
+  <div class="dh"><span class="dn">蒸南瓜</span><span class="tag t-share">👶南瓜</span><span class="tag t-veg">素</span></div>
+  <div class="ing"><b>食材：</b>南瓜半个</div>
+  <div class="rp"><span class="s">切块大火蒸20分钟至软烂</span></div>
+</div>
+</div>
+
+<div class="baby-sec">
+<div class="meal-title">👶 宝宝辅食（D7 · 西葫芦排敏第2天 + 巩固）</div>
+<div class="bm"><b>辅食① 中午12:10（奶后）：</b>西葫芦泥 4-5勺（20-25g）（加量）<br>→ 同D6做法：去皮去籽切丁蒸10分钟碾碎</div>
+<div class="bm"><b>辅食② 下午醒来后：</b>米粉（干粉10-15g）+ 山药泥（10-15g，分摊主食量）+ 猪肉泥（20-30g）+ 西红柿碎（20-25g）<br>→ 已安全食材组合，总量60-85g</div>
+<div class="bm"><b>手指食物：</b>蒸南瓜条 + 面粉棒</div>
+</div>
+</div>
+
+<!-- ===================== 常备调料 ===================== -->
+<div class="shop">
+<h2>🏠 常备调料（一次性检查）</h2>
+<div class="si-wrap" style="gap:5px">
+  <span class="si">食用油</span><span class="si">盐</span><span class="si">生抽</span><span class="si">老抽</span><span class="si">料酒</span><span class="si">镇江香醋+白醋</span><span class="si">蚝油</span><span class="si">郫县豆瓣酱</span><span class="si">甜面酱</span><span class="si">豆豉</span><span class="si">冰糖+白糖</span><span class="si">淀粉</span><span class="si">香油</span><span class="si">花椒</span><span class="si">干红辣椒</span><span class="si">八角</span><span class="si">桂皮</span><span class="si">枸杞</span><span class="si">辣椒粉</span><span class="si">番茄酱</span><span class="si">蒸肉米粉</span><span class="si">腐乳</span><span class="si">花生油</span><span class="si">牛油果油（宝宝）</span><span class="si">姜蒜葱（每周补）</span>
+</div>
+</div>
+
+<!-- ===================== 贴士 ===================== -->
+<div class="tips">
+<h2>💡 使用贴士</h2>
+<p><b>🔄 一锅两味：</b>大菜和荤菜在调味/加辣前，先盛出宝宝的白肉（15-20g）单独蒸烂碾碎。汤类加盐前盛清汤给宝宝煮粥。回锅肉煮好的白肉直接取用，不经煎炒。</p>
+<p><b>🍲 大菜策略：</b>每天2个大菜中午做，晚上热剩菜。回热优先级：蒸 > 微波 > 明火加少许水。葱油鲈鱼建议当餐吃完。</p>
+<p><b>👶 排敏联动：</b>本菜谱覆盖第1周排敏计划（D1-D7）：山药3天→豌豆2天→西葫芦2天。宝宝辅食内容严格来自排敏方案，大人菜谱围绕共用食材展开。</p>
+<p><b>🥚 鸡蛋控制：</b>每天最多1道鸡蛋菜（炒蛋/蒸蛋/蛋花汤），避免重复。</p>
+<p><b>🥔 碳水蔬菜：</b>土豆/山药/南瓜/红薯每餐最多出现1道，搭配非淀粉蔬菜（丝瓜/豆芽/茼蒿/芹菜/莴笋等）。</p>
+<p><b>⚠️ 安全提醒：</b>四季豆必须熟透；菠菜必须先焯水30秒去草酸；宝宝鱼刺反复手摸检查；山药去皮戴手套。</p>
+</div>
+
+</body>
+</html>
