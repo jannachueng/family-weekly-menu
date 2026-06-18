@@ -1,0 +1,1567 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>8月龄宝宝辅食方案</title>
+<style>
+/* ===== RESET & BASE ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  font-family: "PingFang SC", "STHeiti", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  background: #fafafa;
+  color: #333;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ===== LAYOUT ===== */
+.page-wrapper { display: flex; min-height: 100vh; }
+.sidebar {
+  position: fixed; top: 0; left: 0; width: 240px; height: 100vh;
+  background: #fff; border-right: 1px solid #e8e8e8;
+  overflow-y: auto; z-index: 100; padding: 20px 0;
+  box-shadow: 2px 0 8px rgba(0,0,0,0.04);
+}
+.sidebar-title {
+  font-size: 14px; font-weight: 700; color: #4CAF50;
+  padding: 8px 20px 16px; border-bottom: 1px solid #f0f0f0;
+  margin-bottom: 8px;
+}
+.sidebar a {
+  display: block; padding: 7px 20px; font-size: 13px;
+  color: #555; text-decoration: none; transition: all 0.2s;
+  border-left: 3px solid transparent;
+}
+.sidebar a:hover { background: #f5f5f5; color: #4CAF50; border-left-color: #4CAF50; }
+.sidebar a.sub { padding-left: 32px; font-size: 12px; color: #888; }
+.sidebar a.sub:hover { color: #FF9800; border-left-color: #FF9800; }
+.main-content {
+  margin-left: 240px; flex: 1; max-width: 800px;
+  padding: 32px 40px 80px; margin-right: auto;
+}
+
+/* ===== MOBILE NAV TOGGLE ===== */
+.nav-toggle {
+  display: none; position: fixed; top: 12px; left: 12px; z-index: 200;
+  background: #4CAF50; color: #fff; border: none; border-radius: 8px;
+  width: 40px; height: 40px; font-size: 20px; cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+/* ===== COVER ===== */
+.cover {
+  background: linear-gradient(135deg, #E8F5E9 0%, #FFF3E0 50%, #FCE4EC 100%);
+  border-radius: 20px; padding: 48px 40px; margin-bottom: 40px;
+  text-align: center; position: relative; overflow: hidden;
+}
+.cover::before {
+  content: ''; position: absolute; top: -50px; right: -50px;
+  width: 200px; height: 200px; border-radius: 50%;
+  background: rgba(255,255,255,0.3);
+}
+.cover h1 {
+  font-size: 32px; color: #2E7D32; margin-bottom: 8px;
+  font-weight: 800; position: relative;
+}
+.cover .subtitle {
+  font-size: 15px; color: #666; margin-bottom: 24px; position: relative;
+}
+.cover-stats {
+  display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;
+  position: relative;
+}
+.stat-badge {
+  background: rgba(255,255,255,0.85); border-radius: 12px;
+  padding: 12px 20px; min-width: 120px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+.stat-badge .label { font-size: 12px; color: #888; }
+.stat-badge .value { font-size: 18px; font-weight: 700; color: #333; margin-top: 2px; }
+.cover-ref {
+  margin-top: 20px; font-size: 12px; color: #888; position: relative;
+}
+
+/* ===== SECTION HEADERS ===== */
+h2 {
+  font-size: 24px; color: #2E7D32; margin: 48px 0 20px;
+  padding-left: 16px; border-left: 5px solid #4CAF50;
+  font-weight: 700;
+}
+h3 {
+  font-size: 18px; color: #E65100; margin: 28px 0 12px;
+  padding-left: 12px; border-left: 4px solid #FF9800;
+  font-weight: 600;
+}
+h4 {
+  font-size: 16px; color: #1565C0; margin: 20px 0 10px;
+  font-weight: 600;
+}
+
+/* ===== CARDS ===== */
+.card {
+  background: #fff; border-radius: 14px; margin-bottom: 20px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  overflow: hidden; transition: box-shadow 0.2s;
+}
+.card:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
+.card-header {
+  padding: 14px 20px; font-weight: 700; font-size: 15px;
+  color: #fff; display: flex; align-items: center; gap: 8px;
+}
+.card-body { padding: 16px 20px; }
+
+/* Week colors */
+.wk1 .card-header { background: #66BB6A; }
+.wk2 .card-header { background: #42A5F5; }
+.wk3 .card-header { background: #FFA726; }
+.wk4 .card-header { background: #AB47BC; }
+.wk5 .card-header { background: #EC407A; }
+.wk6 .card-header { background: #26A69A; }
+.wk7 .card-header { background: #FFB300; }
+
+/* Consolidation day gold header */
+.consolidation .card-header { background: linear-gradient(90deg, #FFB300, #FF8F00); }
+
+/* ===== MEAL TABLES ===== */
+.meal-table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 14px; }
+.meal-table th {
+  background: #f5f5f5; padding: 8px 12px; text-align: left;
+  font-weight: 600; font-size: 13px; color: #555;
+  border-bottom: 2px solid #e0e0e0;
+}
+.meal-table td { padding: 10px 12px; border-bottom: 1px solid #f0f0f0; vertical-align: top; }
+.meal-table tr:last-child td { border-bottom: none; }
+
+/* Meal type row colors */
+.row-meal1 { background: #E3F2FD !important; }
+.row-meal2 { background: #E8F5E9 !important; }
+
+/* Finger food badge */
+.finger-food {
+  display: inline-block; background: #FFF9C4; border: 1px solid #FFD54F;
+  border-radius: 20px; padding: 4px 14px; font-size: 13px;
+  color: #F57F17; margin-top: 8px; font-weight: 500;
+}
+
+/* ===== GENERAL TABLES ===== */
+table.data-table {
+  width: 100%; border-collapse: collapse; margin: 12px 0 20px;
+  font-size: 14px;
+}
+table.data-table th {
+  background: #4CAF50; color: #fff; padding: 10px 12px;
+  text-align: left; font-weight: 600; font-size: 13px;
+}
+table.data-table td {
+  padding: 10px 12px; border-bottom: 1px solid #e8e8e8;
+  vertical-align: top;
+}
+table.data-table tr:nth-child(even) td { background: #f9f9f9; }
+table.data-table tr:hover td { background: #f0f7f0; }
+
+/* ===== WARNING / ALERT ===== */
+.warning {
+  background: #FFEBEE; border-left: 4px solid #E53935;
+  padding: 12px 16px; border-radius: 0 8px 8px 0;
+  margin: 12px 0; font-size: 14px; color: #C62828;
+}
+.allergy-alert {
+  background: #FFF3E0; border: 2px solid #FF9800;
+  border-radius: 10px; padding: 14px 18px;
+  margin: 12px 0; font-size: 14px;
+}
+.info-box {
+  background: #E3F2FD; border-left: 4px solid #2196F3;
+  padding: 12px 16px; border-radius: 0 8px 8px 0;
+  margin: 12px 0; font-size: 14px; color: #1565C0;
+}
+.tip-box {
+  background: #E8F5E9; border-left: 4px solid #4CAF50;
+  padding: 12px 16px; border-radius: 0 8px 8px 0;
+  margin: 12px 0; font-size: 14px; color: #2E7D32;
+}
+
+/* ===== STRATEGY CARDS ===== */
+.strategy-grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin: 16px 0; }
+.strategy-card {
+  background: #fff; border: 1px solid #e0e0e0; border-radius: 12px;
+  padding: 16px 20px; position: relative; overflow: hidden;
+}
+.strategy-card .num {
+  position: absolute; top: 10px; right: 14px;
+  font-size: 36px; font-weight: 800; color: rgba(76,175,80,0.12);
+}
+.strategy-card h4 { margin: 0 0 6px; color: #E65100; font-size: 15px; border: none; padding: 0; }
+.strategy-card p { font-size: 13px; color: #555; margin: 0; }
+.strategy-card .why { font-size: 12px; color: #888; margin-top: 6px; font-style: italic; }
+
+/* ===== COLLAPSIBLE ===== */
+details { margin: 8px 0; }
+details summary {
+  cursor: pointer; padding: 12px 16px; background: #f5f5f5;
+  border-radius: 8px; font-weight: 600; font-size: 14px;
+  color: #4CAF50; list-style: none; display: flex;
+  align-items: center; gap: 8px; user-select: none;
+}
+details summary::before { content: '▸'; transition: transform 0.2s; display: inline-block; }
+details[open] summary::before { transform: rotate(90deg); }
+details .detail-content { padding: 12px 0; }
+
+/* ===== LISTS ===== */
+ul, ol { margin: 8px 0 8px 24px; }
+li { margin: 4px 0; font-size: 14px; }
+
+/* ===== PARAGRAPH ===== */
+p { margin: 8px 0; font-size: 15px; }
+strong { color: #333; }
+
+/* ===== WEEK SECTION HEADER ===== */
+.week-section {
+  margin: 40px 0 20px; padding: 16px 24px;
+  border-radius: 14px; font-size: 20px; font-weight: 700;
+  color: #fff; text-align: center;
+}
+.week-section.wk1-bg { background: linear-gradient(135deg, #66BB6A, #43A047); }
+.week-section.wk2-bg { background: linear-gradient(135deg, #42A5F5, #1E88E5); }
+.week-section.wk3-bg { background: linear-gradient(135deg, #FFA726, #FB8C00); }
+.week-section.wk4-bg { background: linear-gradient(135deg, #AB47BC, #8E24AA); }
+.week-section.wk5-bg { background: linear-gradient(135deg, #EC407A, #D81B60); }
+.week-section.wk6-bg { background: linear-gradient(135deg, #26A69A, #00897B); }
+.week-section.wk7-bg { background: linear-gradient(135deg, #FFB300, #FF8F00); }
+
+/* ===== SEPARATOR ===== */
+hr { border: none; height: 1px; background: #e0e0e0; margin: 32px 0; }
+
+/* ===== FOOTER ===== */
+.footer {
+  text-align: center; padding: 32px 0; font-size: 13px;
+  color: #999; border-top: 1px solid #e8e8e8; margin-top: 48px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1080px) {
+  .sidebar { transform: translateX(-100%); transition: transform 0.3s; }
+  .sidebar.open { transform: translateX(0); }
+  .nav-toggle { display: block; }
+  .main-content { margin-left: 0; padding: 24px 16px 60px; }
+  .cover { padding: 32px 20px; }
+  .cover h1 { font-size: 24px; }
+}
+
+/* ===== PRINT ===== */
+@media print {
+  .sidebar, .nav-toggle { display: none !important; }
+  .main-content { margin-left: 0; max-width: 100%; padding: 0; }
+  .card { box-shadow: none; border: 1px solid #ccc; break-inside: avoid; }
+  .cover { background: #fff !important; border: 2px solid #4CAF50; }
+  body { background: #fff; color: #000; font-size: 11pt; }
+  h2, h3 { color: #000; }
+  .week-section { background: #ddd !important; color: #000 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .card-header { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  a { color: #000; text-decoration: none; }
+  @page { margin: 1.5cm; size: A4; }
+}
+</style>
+</head>
+<body>
+
+<!-- Mobile Nav Toggle -->
+<button class="nav-toggle" onclick="document.querySelector('.sidebar').classList.toggle('open')" aria-label="Toggle navigation">☰</button>
+
+<div class="page-wrapper">
+
+<!-- Sidebar Navigation -->
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar-title">🍼 辅食方案导航</div>
+  <a href="#cover">首页</a>
+  <a href="#sec1">一、作息与时间表</a>
+  <a href="#sec2">二、性状与喂养方式</a>
+  <a href="#sec3">三、肉类接受度改良</a>
+  <a href="#sec4">四、排敏计划</a>
+  <a href="#sec5">五、每日辅食详细计划</a>
+  <a href="#week1" class="sub">第1周 D1-D7</a>
+  <a href="#week2" class="sub">第2周 D8-D16</a>
+  <a href="#week3" class="sub">第3周 D17-D23</a>
+  <a href="#week4" class="sub">第4周 D24-D32</a>
+  <a href="#week5" class="sub">第5周 D33-D41</a>
+  <a href="#week6" class="sub">第6周 D42-D48</a>
+  <a href="#week7" class="sub">第7周 D49-D51</a>
+  <a href="#sec6">六、食材安全清单</a>
+  <a href="#sec7">七、基础食谱速查</a>
+  <a href="#sec8">八、"噗出来"行为应对</a>
+  <a href="#sec9">九、水果暂不添加</a>
+  <a href="#sec10">十、决策总结</a>
+</nav>
+
+<!-- Main Content -->
+<main class="main-content">
+
+<!-- ===== COVER ===== -->
+<section class="cover" id="cover">
+  <h1>🍼 8月龄宝宝辅食方案（v3）</h1>
+  <p class="subtitle">适用对象：8个半月女宝，牛奶蛋白过敏（深度水解+母乳混喂），体重45th百分位（正常范围）</p>
+  <div class="cover-stats">
+    <div class="stat-badge">
+      <div class="label">计划周期</div>
+      <div class="value">7周 · 51天</div>
+    </div>
+    <div class="stat-badge">
+      <div class="label">每日奶量目标</div>
+      <div class="value">650-760ml</div>
+    </div>
+    <div class="stat-badge">
+      <div class="label">辅食餐次</div>
+      <div class="value">2餐/天</div>
+    </div>
+    <div class="stat-badge">
+      <div class="label">新食材</div>
+      <div class="value">全串行引入</div>
+    </div>
+  </div>
+  <p class="cover-ref">参考依据：美国儿科学会《育儿百科》第七版 · 崔玉涛《自然养育法》 · 《中国居民膳食指南（2016）》</p>
+</section>
+
+<!-- ===== SECTION 1: 每日作息与喂养时间表 ===== -->
+<h2 id="sec1">一、每日作息与喂养时间表</h2>
+
+<table class="data-table">
+  <thead>
+    <tr><th>时间</th><th>睡眠</th><th>🍼 奶</th><th>🥣 辅食</th><th>其他</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>~3:00</td><td>夜醒</td><td>夜奶 ~80ml母乳</td><td></td><td></td></tr>
+    <tr><td>7:10</td><td>起床</td><td></td><td></td><td></td></tr>
+    <tr><td>8:20</td><td></td><td>奶① 180ml</td><td></td><td></td></tr>
+    <tr><td>10:00-11:30</td><td>午睡</td><td></td><td></td><td></td></tr>
+    <tr><td>12:10</td><td>醒来</td><td>奶② 130-180ml</td><td><strong>辅食① 新食材2-3勺（10-15g）</strong>（直接喂，不泡米粉）</td><td>先喝奶保奶量，吃完直接喂新食物</td></tr>
+    <tr><td>14:30-16:00/16:30</td><td>午睡</td><td></td><td></td><td>1.5-2小时</td></tr>
+    <tr><td><strong>醒来后</strong></td><td></td><td></td><td><strong>辅食② 主餐（全用已安全食材）</strong></td><td>吃饱</td></tr>
+    <tr><td>辅食后</td><td></td><td>奶③ 按需（80-140ml）</td><td></td><td></td></tr>
+    <tr><td>16:30-17:30</td><td></td><td></td><td></td><td>出门玩（视午睡时长灵活调整）</td></tr>
+    <tr><td>18:30</td><td></td><td></td><td></td><td>抚触</td></tr>
+    <tr><td>19:10</td><td></td><td>奶④ 180ml</td><td></td><td>睡前奶</td></tr>
+  </tbody>
+</table>
+
+<div class="info-box">
+  <strong>为什么中午不先喂辅食？</strong><br>
+  宝宝中午奶量波动（130-180ml），如果先吃辅食占胃，奶会降到80-100ml，全天奶量可能跌破600ml。崔玉涛原话："如果宝宝因为喜欢辅食影响奶量，则可先喂奶。"所以中午先保奶，辅食只是练嘴。
+</div>
+
+<div class="info-box">
+  <strong>为什么新食材放在中午而不是下午？</strong><br>
+  中午引入新食材有两个优势：一是观察时间更充分（中午到睡前有7小时清醒时间，下午只有3-4小时）；二是执行更便利——中午反正要喂2-3勺（10-15g）练嘴，直接喂新食材即可，不需要额外泡米粉。下午主餐全用已安全食材，姥姥准备起来更简单，也不用担心新食材混入旧食材难以判断过敏源。
+</div>
+
+<div class="tip-box">
+  <strong>🍼 奶量验算：</strong>80 + 180 + (130~180) + (80~140) + 180 = <strong>650~760ml</strong> + 辅食热量。下限接近推荐量700ml，辅食热量补剩余缺口；上限已超过700ml。
+</div>
+
+<h3>核心原则</h3>
+<ul>
+  <li>🍼 奶仍是主要营养来源，辅食是"辅助"——练习咀嚼、接触食材、补充铁元素</li>
+  <li>尊重宝宝食量，不强迫吃完（崔玉涛/AAP）</li>
+  <li>每餐主食:蔬菜:肉 = 2:1:1（崔玉涛）</li>
+  <li>1岁以内不额外加盐、酱油、糖等调味品（崔玉涛）</li>
+</ul>
+
+<hr>
+
+<!-- ===== SECTION 2: 辅食性状与喂养方式 ===== -->
+<h2 id="sec2">二、辅食性状与喂养方式</h2>
+
+<h3>性状要求</h3>
+<p>崔玉涛建议8月龄吃"颗粒、碎末状"。不是纯泥糊，也不用十倍粥（十倍粥太稀，是6月龄刚加辅食时的过渡，营养密度低）。</p>
+
+<table class="data-table">
+  <thead>
+    <tr><th>主食类型</th><th>适合8月龄的状态</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>米粉</td><td>正常稠度（能挂在勺上不滴落）</td></tr>
+    <tr><td>粥</td><td>五倍粥或七倍粥（米粒开花、浓稠）</td></tr>
+    <tr><td>小碎面</td><td>煮到筷子一夹就断，剪成1-2cm短段</td></tr>
+  </tbody>
+</table>
+
+<h3>喂养方式</h3>
+<p>8个半月：家长喂为主，同时给宝宝一把勺子自己拿着练习。</p>
+<ul>
+  <li>你拿一把勺子喂她（保证实际进食量）</li>
+  <li>她手里也拿一把勺子（练习，随便她戳、扔、往嘴里送）</li>
+  <li>餐末给1-2条手指食物练抓握和咀嚼</li>
+  <li>餐椅下面铺垫子/报纸，接受脏乱</li>
+</ul>
+<p>不要现在就让她完全自己吃——8个半月的手部精细动作还没发展到能准确把食物送进嘴里的程度。崔玉涛的时间线：9月龄开始手指食物自主进食→11月龄练勺子→1岁鼓励独立进餐。AAP的说法："给孩子一个勺子让他拿在手里摆弄。刚开始不要对他期望过高——很多食物会被弄到地上而非他的嘴里。"</p>
+
+<h3>🤲 手指食物选择</h3>
+<ul>
+  <li>蒸软的南瓜条/红薯条（约手指粗细，5cm长）</li>
+  <li>煮软的小碎面条</li>
+  <li>熟透的香蕉条</li>
+</ul>
+<p>餐末给1-2条，目的是练手眼协调和咀嚼意识，不是让她吃饱。</p>
+
+<h3>📋 每餐克重参考（8月龄标准）</h3>
+<table class="data-table">
+  <thead>
+    <tr><th>类别</th><th>每餐量</th><th>常用量具换算</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>谷物（米粉/粥/面条）</td><td>生重8-15g</td><td>米粉干粉10-15g冲调；生米8-12g煮粥；碎面干重10-15g</td></tr>
+    <tr><td>肉/蛋白质</td><td>10-20g</td><td>约2-4辅食小勺肉泥</td></tr>
+    <tr><td>蔬菜</td><td>10-20g</td><td>约2-4辅食小勺菜泥</td></tr>
+  </tbody>
+</table>
+
+<h3>📋 勺与克换算（本方案通用，辅食小勺≈5ml）</h3>
+<table class="data-table">
+  <thead>
+    <tr><th>勺数</th><th>蔬菜泥/肉泥</th><th>米粉糊</th><th>蛋黄</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>1勺</td><td>~5g</td><td>~5g</td><td>-</td></tr>
+    <tr><td>2-3勺</td><td>10-15g</td><td>10-15g</td><td>1/4个≈5g</td></tr>
+    <tr><td>4-5勺</td><td>20-25g</td><td>20-25g</td><td>1/2个≈10g</td></tr>
+    <tr><td>半份+</td><td>30-40g</td><td>25-30g</td><td>全蛋黄≈17g，全蛋≈50g</td></tr>
+  </tbody>
+</table>
+<p>其他常用换算：花生酱1小勺≈5g，嫩豆腐半份≈25-30g，牛油果油1小勺≈5g（约5ml）。</p>
+
+<h3>📋 米粥生米用量（五倍粥 米:水=1:5）</h3>
+<table class="data-table">
+  <thead>
+    <tr><th>勺数</th><th>生米重量</th><th>加水量</th><th>约出粥量</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>2-3勺</td><td>5-8g</td><td>25-40ml</td><td>~30-45g</td></tr>
+    <tr><td>4-5勺</td><td>10-12g</td><td>50-60ml</td><td>~55-70g</td></tr>
+    <tr><td>半份+</td><td>15-20g</td><td>75-100ml</td><td>~85-115g</td></tr>
+  </tbody>
+</table>
+<div class="warning">
+  ⚠️ <strong>去砷警告：</strong>大米必须提前浸泡30分钟+过量水煮去砷。从D17起默认使用小米煮粥（小米无需去砷处理）。七倍粥（米:水=1:7）同理按比例加水。
+</div>
+
+<hr>
+
+<!-- ===== SECTION 3: 肉类接受度改良 ===== -->
+<h2 id="sec3">三、肉类接受度改良</h2>
+
+<h3>问题诊断</h3>
+<p>宝宝蔬菜类"噗"是探索性玩耍（正常行为），肉类"噗"是质感问题——肉泥粉感/砂感触发吞咽不适和轻微干呕。不是不喜欢肉的味道，是口感让她不舒服。</p>
+<p><strong>已尝试过（不再重复）</strong>：生肉搅烂→蒸熟→趁热加肉汤打泥→混米粉糊</p>
+<p><strong>以下每个策略独立试3天，逐一排查哪种有效：</strong></p>
+
+<div class="strategy-grid">
+  <div class="strategy-card">
+    <div class="num">1</div>
+    <h4>策略1：加油</h4>
+    <p>肉泥里加1小勺牛油果油一起打</p>
+    <p class="why">油包裹肉纤维颗粒，减少粉感和砂感。崔玉涛建议8月龄每日油5-10g</p>
+  </div>
+  <div class="strategy-card">
+    <div class="num">2</div>
+    <h4>策略2：换肥肉部位</h4>
+    <p>里脊→梅花肉（猪肩，脂肪15-20%）或去皮鸡腿肉</p>
+    <p class="why">脂肪含量高，打泥后湿润度完全不同。里脊太瘦是大人减脂思维，婴儿需要脂肪（崔玉涛："不要过分回避脂肪的摄入"）</p>
+  </div>
+  <div class="strategy-card">
+    <div class="num">3</div>
+    <h4>策略3：换压力锅</h4>
+    <p>压力锅30-40分钟代替蒸</p>
+    <p class="why">肉纤维被彻底软烂到"筷子一戳就散"，和蒸的硬度差一个量级</p>
+  </div>
+  <div class="strategy-card">
+    <div class="num">4</div>
+    <h4>策略4：换蔬菜底</h4>
+    <p>肉泥混入南瓜泥/红薯泥/山药泥，不再混米粉</p>
+    <p class="why">南瓜/红薯/山药天然湿滑，米粉本身也有粉感，叠加肉泥更明显</p>
+  </div>
+  <div class="strategy-card">
+    <div class="num">5</div>
+    <h4>策略5：山药+肉组合</h4>
+    <p>山药蒸熟碾泥（保留黏液），拌入肉碎末</p>
+    <p class="why">山药黏液天然包裹肉颗粒，顺滑度远高于米粉</p>
+  </div>
+  <div class="strategy-card">
+    <div class="num">6</div>
+    <h4>策略6：改碎末不打泥</h4>
+    <p>肉蒸烂后刀剁极细碎末，拌入米粉</p>
+    <p class="why">打泥把纤维打碎成颗粒，剁碎是切断纤维，质感不同。崔玉涛说8月龄该吃"颗粒、碎末状"</p>
+  </div>
+  <div class="strategy-card">
+    <div class="num">7</div>
+    <h4>策略7：换蛋白来源</h4>
+    <p>暂时放弃猪肉，转向蛋黄+后续引入的鱼肉</p>
+    <p class="why">鱼肉天然没有粉感，蒸熟碾碎即可；蛋黄质地细腻无粉感。不用死磕猪肉</p>
+  </div>
+</div>
+
+<p><strong>建议尝试顺序</strong>：1（最简单）→ 2 → 3 → 4 → 5 → 6 → 7</p>
+
+<div class="info-box">
+  <strong>尝试时间安排：</strong>策略1-3在第1周（D1-D7），D1-D2试策略1，D3-D4试策略2，D5-D7试策略3。第2周暂停肉类新策略（D15-D16测大米新主食）。策略4-5在D30（W4巩固日）试。策略6-7在第6-7周巩固期（如尚未锁定有效策略）。找到有效的策略后立即锁定，不必试完全部7种。新过敏原引入期间（蛋黄、胡萝卜、鸡肉等）不换肉类做法。
+</div>
+
+<h3>肉类可以带脂肪吗？——权威支持</h3>
+<ul>
+  <li>崔玉涛《自然养育法》："宝宝在成长发育阶段需要碳水化合物及脂肪提供能量，因此要注意保证主食量，同时<strong>不要过分回避脂肪的摄入</strong>。""宝宝成长发育也需要油脂，日常烹饪可适量使用食用油。"（8月龄每日油5-10g）</li>
+  <li>《中国居民膳食指南（2016）》：脂肪是婴儿大脑发育和能量供应的关键营养素，不应刻意回避。</li>
+  <li>AAP育儿百科：8-12月龄推荐食物中明确列出牛油果（高脂肪）作为蛋白质优质来源。</li>
+</ul>
+<div class="tip-box">
+  <strong>结论：</strong>里脊肉脂肪含量极低，打泥后纤维干燥→粉感重→宝宝拒绝。换成梅花肉或鸡腿肉不仅允许，而且更符合婴儿营养需求。
+</div>
+
+<hr>
+
+<!-- ===== SECTION 4: 排敏计划 ===== -->
+<h2 id="sec4">四、排敏计划（全部串行）</h2>
+
+<h3>原则</h3>
+<ul>
+  <li>所有新食材串行引入，一次只加一种，绝不并行</li>
+  <li>低敏蔬菜先引入（扩安全清单+解决肉类载体问题），再引入高敏食物</li>
+  <li>高敏食物3天观察期（崔玉涛：过敏可能在吃后数秒到72小时发生）</li>
+  <li>低敏蔬菜2天观察期（过敏风险低，但仍需观察）</li>
+  <li>新食材统一放在<strong>中午辅食①</strong>引入（奶后直接喂新食材，不泡米粉；逐日加量：D1给2-3勺（10-15g），D2给4-5勺（20-25g），D3给半份以上。观察时间从中午到睡前共7小时）</li>
+  <li>疑似过敏的3种（鸡肉/胡萝卜/西蓝花）当时反应模糊，逐一重新挑战</li>
+  <li>出现嘴唇红肿、呕吐、腹泻、湿疹加重 → 立即停，回避3-6个月后再试</li>
+  <li>不要在宝宝生病、出牙、打疫苗期间引入新食材</li>
+</ul>
+
+<h3>⚠️ 过敏分级处理方案</h3>
+<div class="allergy-alert">
+<table class="data-table" style="margin:0;">
+  <thead>
+    <tr><th style="background:#FF9800;">反应程度</th><th style="background:#FF9800;">症状表现</th><th style="background:#FF9800;">处理方式</th><th style="background:#FF9800;">回避时长</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>轻度</td><td>口周轻微红肿、少量皮疹</td><td>立即停止该食材，记录症状和时间</td><td>1个月后重新挑战</td></tr>
+    <tr><td>中度</td><td>呕吐、腹泻、大面积湿疹加重</td><td>立即停止，拍照记录，观察24h</td><td>3个月后重新挑战</td></tr>
+    <tr><td>重度</td><td>呼吸困难、全身荨麻疹、面部肿胀</td><td><strong>立即就医！</strong></td><td>6个月+医生指导后重新挑战</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>特殊情况处理</h3>
+<ul>
+  <li>巩固日拉肚子：先停1天观察。如第二天恢复正常则继续；持续腹泻2天以上，停所有巩固日新组合食材，逐一重新排查</li>
+  <li>某个食材过敏被跳过：不延长整体计划，蛋白质缺口由其他已安全的蛋白来源补</li>
+  <li>生病/出牙/打疫苗：暂停新食材引入，用已安全食材维持辅食节奏，恢复后继续</li>
+</ul>
+
+<h3>排敏周程总览</h3>
+
+<details open>
+  <summary>📋 第1周（D1-D7）：低敏蔬菜 + 肉类策略1-3</summary>
+  <div class="detail-content">
+    <table class="data-table">
+      <thead><tr><th>天数</th><th>新食材</th><th>观察天数</th><th>做法</th></tr></thead>
+      <tbody>
+        <tr><td>D1-D3</td><td>🆕 山药</td><td>3天（较高过敏风险）</td><td>戴手套去皮切小丁，蒸15分钟至软烂，碾成泥（保留黏液）。D1喂2-3勺（10-15g），D2喂4-5勺（20-25g），D3喂半份+（30-40g）。同时试<strong>肉类策略1（加油-牛油果油）</strong>：D1-D2肉泥里加1小勺牛油果油（5g）一起打</td></tr>
+        <tr><td>D4-D5</td><td>🆕 豌豆</td><td>2天</td><td>豌豆蒸10分钟至软烂，碾泥或料理棒打泥。D4喂2-3勺（10-15g），D5喂4-5勺（20-25g）。<strong>肉类策略2（换梅花肉）</strong>续（D3-D4用梅花肉替代里脊）</td></tr>
+        <tr><td>D6-D7</td><td>🆕 西葫芦</td><td>2天</td><td>去皮去籽切小丁，蒸10分钟至软，碾碎。D6喂2-3勺（10-15g），D7喂4-5勺（20-25g）。同时试<strong>肉类策略3（压力锅）</strong>：D5-D7压力锅30-40分钟代替蒸</td></tr>
+      </tbody>
+    </table>
+  </div>
+</details>
+
+<details open>
+  <summary>📋 第2周（D8-D16）：蛋黄引入 + 缓冲 + 大米排敏</summary>
+  <div class="detail-content">
+    <table class="data-table">
+      <thead><tr><th>天数</th><th>新食材</th><th>做法</th></tr></thead>
+      <tbody>
+        <tr><td>D8</td><td>🆕 1/4蛋黄（首日，~5g）</td><td>鸡蛋冷水下锅煮10分钟全熟，取米粒大小涂嘴唇观察30分钟→无反应则1/4蛋黄碾碎加温水调糊直接喂</td></tr>
+        <tr><td>D9</td><td>1/4蛋黄（~5g）</td><td>同上</td></tr>
+        <tr><td>D10</td><td>🆕 1/2蛋黄（~10g）</td><td>半个蛋黄碾碎直接喂</td></tr>
+        <tr><td>D11</td><td>1/2蛋黄（~10g）</td><td>同上</td></tr>
+        <tr><td>D12</td><td>🆕 全蛋黄（~17g）</td><td>一整个蛋黄碾碎直接喂</td></tr>
+        <tr><td>D13-D14</td><td>蛋黄缓冲期</td><td>蛋黄排敏后观察期，不引入新食材。自由搭配已安全食材2-3勺（10-15g）</td></tr>
+        <tr><td>D15-D16</td><td>🆕 大米（排敏）</td><td><strong style="color:#C62828;">大米必须浸泡30分钟去砷！这步不能省！</strong> 大米提前浸泡30分钟，倒掉浸泡水，过量水煮（米:水=1:6），倒掉多余水。D15给2-3勺米粥（生米5-8g），D16给4-5勺（生米10-12g）。观察有无过敏反应</td></tr>
+      </tbody>
+    </table>
+    <p>观察：口周红肿、腹泻、湿疹加重 → 立即停，3个月后重试。</p>
+  </div>
+</details>
+
+<details open>
+  <summary>📋 第3周（D17-D23）：胡萝卜 + 西蓝花（疑似过敏重新挑战）</summary>
+  <div class="detail-content">
+    <table class="data-table">
+      <thead><tr><th>天数</th><th>新食材</th><th>做法</th></tr></thead>
+      <tbody>
+        <tr><td>D17-D19</td><td>🆕 胡萝卜</td><td>去皮切小丁，蒸15分钟至软烂，碾碎成泥。D17给2勺（~10g），D18给3-4勺（15-20g），D19给半份+（30-40g）</td></tr>
+        <tr><td>D20-D22</td><td>🆕 西蓝花</td><td>取小朵，蒸10分钟至软烂，切碎末。D20给2勺（~10g），D21给3-4勺（15-20g），D22给半份+（30-40g）</td></tr>
+        <tr><td>D23</td><td>巩固</td><td>用通过的蔬菜自由搭配</td></tr>
+      </tbody>
+    </table>
+  </div>
+</details>
+
+<details open>
+  <summary>📋 第4周（D24-D32）：鸡肉 + 白肉鱼 + 茄子</summary>
+  <div class="detail-content">
+    <table class="data-table">
+      <thead><tr><th>天数</th><th>新食材</th><th>做法</th></tr></thead>
+      <tbody>
+        <tr><td>D24-D26</td><td>🆕 鸡肉</td><td>鸡腿肉去皮，切小块，蒸20分钟至烂，趁热加汤汁打泥。D24给2勺（~10g），D25给3-4勺（15-20g），D26给半份+（30-40g）</td></tr>
+        <tr><td>D27-D29</td><td>🆕 白肉鱼</td><td>鳕鱼或鲈鱼，去刺去皮，蒸8-10分钟至熟透，叉子碾碎（仔细检查鱼刺！）。D27给2勺（~10g），D28给3-4勺（15-20g），D29给半份+（30-40g）</td></tr>
+        <tr><td>D30</td><td>巩固</td><td>自由搭配</td></tr>
+        <tr><td>D31-D32</td><td>🆕 茄子</td><td>茄子去皮切丁蒸15分钟至软烂碾泥。D31给2-3勺（10-15g），D32给4-5勺（20-25g）</td></tr>
+      </tbody>
+    </table>
+  </div>
+</details>
+
+<details open>
+  <summary>📋 第5周（D33-D41）：花生 + 全蛋 + 豆腐</summary>
+  <div class="detail-content">
+    <table class="data-table">
+      <thead><tr><th>天数</th><th>新食材</th><th>做法</th></tr></thead>
+      <tbody>
+        <tr><td>D33-D35</td><td>🆕 花生酱</td><td>无糖无盐纯花生酱。D33：1/4小勺（~1g）+温水稀释涂嘴唇观察30分钟。D34：1/2小勺（~2.5g）稀释直接喂。D35：1小勺（~5g）稀释</td></tr>
+        <tr><td>D36-D38</td><td>🆕 全蛋</td><td>如蛋黄已通过：鸡蛋煮熟，取少量蛋清+蛋黄混合碾碎。D36：指甲盖大小蛋清（~3g）+全蛋黄（~17g）。D37：半个全蛋（~25g）。D38：全蛋1个（~50g）</td></tr>
+        <tr><td>D39-D41</td><td>🆕 嫩豆腐</td><td>开水烫1分钟碾碎。D39给2勺（~10g），D40给3-4勺（15-20g），D41给半份+（50-60g）</td></tr>
+      </tbody>
+    </table>
+  </div>
+</details>
+
+<details open>
+  <summary>📋 第6周（D42-D48）：高敏蔬菜（菠菜 + 包菜）</summary>
+  <div class="detail-content">
+    <table class="data-table">
+      <thead><tr><th>天数</th><th>新食材</th><th>做法</th></tr></thead>
+      <tbody>
+        <tr><td>D42-D43</td><td>🆕 菠菜</td><td>焯水30秒去草酸，切碎末。D42给2-3勺（10-15g），D43给4-5勺（20-25g）</td></tr>
+        <tr><td>D44-D45</td><td>🆕 包菜</td><td>取嫩叶，煮10分钟至软烂，切碎末。D44给2-3勺（10-15g），D45给4-5勺（20-25g）</td></tr>
+        <tr><td>D46-D48</td><td>巩固</td><td>所有已安全食材自由组合。如肉类策略尚未锁定，试<strong>策略6（碎末不打泥）</strong>和<strong>策略7（换蛋白源）</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+</details>
+
+<details open>
+  <summary>📋 第7周（D49-D51）：最终巩固</summary>
+  <div class="detail-content">
+    <table class="data-table">
+      <thead><tr><th>天数</th><th>内容</th></tr></thead>
+      <tbody>
+        <tr><td>D49-D51</td><td>所有已安全食材自由组合。全面复盘，确认宝宝可接受的蛋白质来源清单和主食清单</td></tr>
+      </tbody>
+    </table>
+  </div>
+</details>
+
+<hr>
+
+<!-- ===== SECTION 5: 每日辅食详细计划 ===== -->
+<h2 id="sec5">五、7周每日辅食详细计划</h2>
+
+<div class="info-box">
+<strong>说明</strong>
+<ul style="margin-top:8px;">
+  <li>🥣 <strong>辅食①</strong>（中午12:10，奶后）：新食材引入窗口，直接喂蒸熟碾泥的新食材，不泡米粉。逐日加量：D1给2-3勺（10-15g），D2给4-5勺（20-25g），D3给半份以上。</li>
+  <li>🥣 <strong>辅食②</strong>（下午醒来后）：当天主辅食餐，全用已安全食材，吃饱为主。<strong>每餐必须包含三件套：主食+肉/蛋白质+蔬菜</strong></li>
+  <li>辅食②每餐结构：<strong>主食20-30g + 蛋白20-30g + 真蔬菜20-25g = 总量60-85g</strong></li>
+</ul>
+</div>
+
+<div class="tip-box">
+<strong>8月龄每日目标</strong>（中国居民膳食指南2022，7-12月龄范围取中间值）：
+<ul style="margin-top:8px;">
+  <li>谷薯类 40-50g/天（含米粉/粥/面/薯类）</li>
+  <li>肉禽鱼 40-50g/天（含蛋黄）</li>
+  <li>蔬菜类 40-50g/天（不含薯类）</li>
+  <li>蛋类 15-50g/天（1个蛋黄~17g，全蛋~50g）</li>
+  <li>油 5-10g/天</li>
+</ul>
+</div>
+
+<!-- ===== WEEK 1 ===== -->
+<div class="week-section wk1-bg" id="week1">第1周：低敏蔬菜引入 + 肉类策略1-3</div>
+
+<!-- D1 -->
+<div class="card wk1" id="d1">
+  <div class="card-header">🥣 D1（山药第1天 + 肉类策略1：加油）</div>
+  <div class="card-body">
+    <table class="meal-table">
+      <thead><tr><th>餐次</th><th>内容</th><th>做法</th></tr></thead>
+      <tbody>
+        <tr class="row-meal1"><td>辅食①</td><td><strong>🆕 山药泥</strong> 2-3勺（10-15g）（直接喂）</td><td>戴手套去皮切丁，蒸15分钟至软烂碾泥（保留黏液），直接喂</td></tr>
+        <tr class="row-meal2"><td>辅食②</td><td>南瓜泥（20-30g）+猪肉泥（20-30g，加油）+青菜碎（20-25g）</td><td>南瓜蒸熟碾泥作为主食；猪肉泥里加1小勺牛油果油一起打；青菜焯水30秒切碎末</td></tr>
+      </tbody>
+    </table>
+    <div class="finger-food">🤲 手指食物：蒸红薯条 + 面粉棒</div>
+  </div>
+</div>
+
+<!-- D2 -->
+<div class="card wk1" id="d2">
+  <div class="card-header">🥣 D2（山药第2天 + 肉类策略1续）</div>
+  <div class="card-body">
+    <table class="meal-table">
+      <thead><tr><th>餐次</th><th>内容</th><th>做法</th></tr></thead>
+      <tbody>
+        <tr class="row-meal1"><td>辅食①</td><td>山药泥 4-5勺（20-25g）（加量）</td><td>同D1做法</td></tr>
+        <tr class="row-meal2"><td>辅食②</td><td>红薯（20-30g）+猪肉泥（20-30g，加油）+冬瓜泥（20-25g）</td><td>红薯蒸熟碾泥作为主食；猪肉泥加油；冬瓜蒸熟碾泥</td></tr>
+      </tbody>
+    </table>
+    <div class="finger-food">🤲 手指食物：蒸南瓜条 + 面粉棒</div>
+  </div>
+</div>
+
+<!-- D3 -->
+<div class="card wk1" id="d3">
+  <div class="card-header">🥣 D3（山药第3天 + 肉类策略2：换梅花肉）</div>
+  <div class="card-body">
+    <table class="meal-table">
+      <thead><tr><th>餐次</th><th>内容</th><th>做法</th></tr></thead>
+      <tbody>
+        <tr class="row-meal1"><td>辅食①</td><td>山药泥 半份+（6-8勺，30-40g）</td><td>同D1做法，给到宝宝想吃的量</td></tr>
+        <tr class="row-meal2"><td>辅食②</td><td>小碎面（干重10-15g，如面粉已排敏）+梅花肉泥（20-30g）+青菜碎（20-25g）</td><td>碎面煮至筷子一夹就断剪短段；用梅花肉（猪肩）蒸熟打泥；青菜焯水切碎。如面粉未通过，用米粉（干粉10-15g）替代碎面</td></tr>
+      </tbody>
+    </table>
+    <div class="finger-food">🤲 手指食物：蒸红薯条 + 面粉棒</div>
+  </div>
+</div>
+
+<!-- D4 -->
+<div class="card wk1" id="d4">
+  <div class="card-header">🥣 D4（豌豆第1天 + 肉类策略2续）</div>
+  <div class="card-body">
+    <table class="meal-table">
+      <thead><tr><th>餐次</th><th>内容</th><th>做法</th></tr></thead>
+      <tbody>
+        <tr class="row-meal1"><td>辅食①</td><td><strong>🆕 豌豆泥</strong> 2-3勺（10-15g）（直接喂）</td><td>豌豆蒸10分钟至软烂，碾泥或料理棒打泥</td></tr>
+        <tr class="row-meal2"><td>辅食②</td><td>米粉（干粉10-15g）+梅花肉泥（20-30g）+冬瓜泥（20-25g）</td><td>米粉冲调挂勺不滴落；梅花肉继续；冬瓜蒸熟碾泥</td></tr>
+      </tbody>
+    </table>
+    <div class="finger-food">🤲 手指食物：蒸南瓜条 + 面粉棒</div>
+  </div>
+</div>
+
+<!-- D5 -->
+<div class="card wk1" id="d5">
+  <div class="card-header">🥣 D5（豌豆第2天 + 肉类策略3：压力锅）</div>
+  <div class="card-body">
+    <table class="meal-table">
+      <thead><tr><th>餐次</th><th>内容</th><th>做法</th></tr></thead>
+      <tbody>
+        <tr class="row-meal1"><td>辅食①</td><td>豌豆泥 4-5勺（20-25g）（加量）</td><td>同D4做法</td></tr>
+        <tr class="row-meal2"><td>辅食②</td><td>米粉（干粉10-15g）+猪肉泥（20-30g，压力锅）+黄瓜泥（20-25g）</td><td>米粉做主食（大米尚未排敏，不可用粥）；猪肉压力锅30-40分钟炖烂打泥；黄瓜去皮去籽碾泥</td></tr>
+      </tbody>
+    </table>
+    <div class="finger-food">🤲 手指食物：蒸红薯条 + 面粉棒</div>
+  </div>
+</div>
+
+<!-- D6 -->
+<div class="card wk1" id="d6">
+  <div class="card-header">🥣 D6（西葫芦第1天 + 肉类策略3续）</div>
+  <div class="card-body">
+    <table class="meal-table">
+      <thead><tr><th>餐次</th><th>内容</th><th>做法</th></tr></thead>
+      <tbody>
+        <tr class="row-meal1"><td>辅食①</td><td><strong>🆕 西葫芦泥</strong> 2-3勺（10-15g）（直接喂）</td><td>去皮去籽切丁蒸10分钟碾碎</td></tr>
+        <tr class="row-meal2"><td>辅食②</td><td>土豆泥（20-30g）+猪肉泥（20-30g，压力锅）+青菜碎（20-25g）</td><td>土豆蒸熟碾泥做主食；猪肉继续压力锅做法；青菜焯水切碎</td></tr>
+      </tbody>
+    </table>
+    <div class="finger-food">🤲 手指食物：蒸南瓜条 + 面粉棒</div>
+  </div>
+</div>
+
+<!-- D7 -->
+<div class="card wk1" id="d7">
+  <div class="card-header">🥣 D7（西葫芦第2天 + 巩固）</div>
+  <div class="card-body">
+    <table class="meal-table">
+      <thead><tr><th>餐次</th><th>内容</th><th>做法</th></tr></thead>
+      <tbody>
+        <tr class="row-meal1"><td>辅食①</td><td>西葫芦泥 4-5勺（20-25g）（加量）</td><td>同D6做法</td></tr>
+        <tr class="row-meal2"><td>辅食②</td><td>米粉（干粉10-15g）+山药泥（10-15g，分摊主食量）+猪肉泥（20-30g）+西红柿碎（20-25g）</td><td>已安全食材组合，总量60-85g</td></tr>
+      </tbody>
+    </table>
+    <div class="finger-food">🤲 手指食物：蒸南瓜条 + 面粉棒</div>
+  </div>
+</div>
+
+<hr>
+
+<!-- ===== WEEK 2 ===== -->
+<div class="week-section wk2-bg" id="week2">第2周：蛋黄引入 + 缓冲 + 大米排敏</div>
+
+<!-- D8 -->
+<div class="card wk2" id="d8">
+  <div class="card-header">🥣 D8（蛋黄第1天 · 1/4个）</div>
+  <div class="card-body">
+    <table class="meal-table">
+      <thead><tr><th>餐次</th><th>内容</th><th>做法</th></tr></thead>
+      <tbody>
+        <tr class="row-meal1"><td>辅食①</td><td><strong>🆕 1/4蛋黄</strong>（~5g，碾碎加温水调糊直接喂）</td><td>鸡蛋冷水下锅煮10分钟全熟，取米粒大小涂嘴唇观察30分钟→无反应则1/4蛋黄碾碎</td></tr>
+        <tr class="row-meal2"><td>辅食②</td><td>南瓜泥（20-30g）+猪肉泥（20-30g）+青菜碎（20-25g）</td><td>南瓜做主食，猪肉泥，青菜焯水切碎</td></tr>
+      </tbody>
+    </table>
+    <div class="finger-food">🤲 手指食物：蒸红薯条 + 面粉棒</div>
+  </div>
+</div>
+
+<!-- D9 -->
+<div class="card wk2" id="d9">
+  <div class="card-header">🥣 D9（蛋黄第2天 · 1/4个）</div>
+  <div class="card-body">
+    <table class="meal-table">
+      <thead><tr><th>餐次</th><th>内容</th><th>做法</th></tr></thead>
+      <tbody>
+        <tr class="row-meal1"><td>辅食①</td><td>1/4蛋黄（~5g，直接喂）</td><td>同D8</td></tr>
+        <tr class="row-meal2"><td>辅食②</td><td>红薯（20-30g）+猪肉泥（20-30g）+冬瓜泥（20-25g）</td><td>红薯做主食</td></tr>
+      </tbody>
+    </table>
+    <div class="finger-food">🤲 手指食物：蒸南瓜条 + 面粉棒</div>
+  </div>
+</div>
+
+<!-- D10 -->
+<div class="card wk2" id="d10">
+  <div class="card-header">🥣 D10（蛋黄第3天 · 1/2个）</div>
+  <div class="card-body">
+    <table class="meal-table">
+      <thead><tr><th>餐次</th><th>内容</th><th>做法</th></tr></thead>
+      <tbody>
+        <tr class="row-meal1"><td>辅食①</td><td><strong>1/2蛋黄</strong>（~10g，加量）</td><td>半个蛋黄碾碎直接喂</td></tr>
+        <tr class="row-meal2"><td>辅食②</td><td>小碎面（干重10-15g）+猪肉泥（20-30g）+西葫芦泥（20-25g）</td><td>碎面做主食</td></tr>
+      </tbody>
+    </table>
+    <div class="finger-food">🤲 手指食物：蒸红薯条 + 面粉棒</div>
+  </div>
+</div>
+
+<!-- D11 -->
+<div class="card wk2" id="d11">
+  <div class="card-header">🥣 D11（蛋黄第4天 · 1/2个）</div>
+  <div class="card-body">
+    <table class="meal-table">
+      <thead><tr><th>餐次</th><th>内容</th><th>做法</th></tr></thead>
+      <tbody>
+        <tr class="row-meal1"><td>辅食①</td><td>1/2蛋黄（~10g）</td><td>同D10</td></tr>
+        <tr class="row-meal2"><td>辅食②</td><td>米粉（干粉10-15g）+猪肉泥（20-30g）+西红柿碎（20-25g）+青菜碎（20-25g）</td><td>米粉做主食（大米尚未排敏，不可用粥）</td></tr>
+      </tbody>
+    </table>
+    <div class="finger-food">🤲 手指食物：蒸南瓜条 + 面粉棒</div>
+  </div>
+</div>
+
+<!-- D12 -->
+<div class="card wk2" id="d12">
+  <div class="card-header">🥣 D12（蛋黄第5天 · 全蛋黄）</div>
+  <div class="card-body">
+    <table class="meal-table">
+      <thead><tr><th>餐次</th><th>内容</th><th>做法</th></tr></thead>
+      <tbody>
+        <tr class="row-meal1"><td>辅食①</td><td><strong>全蛋黄</strong>（~17g，一整个）</td><td>整个蛋黄碾碎直接喂</td></tr>
+        <tr class="row-meal2"><td>辅食②</td><td>米粉（干粉10-15g）+猪肉泥（20-30g）+山药泥（10-15g）+冬瓜泥（20-25g）</td><td>米粉做主食</td></tr>
+      </tbody>
+    </table>
+    <div class="finger-food">🤲 手指食物：蒸红薯条 + 面粉棒</div>
+  </div>
+</div>
+
+<!-- D13 -->
+<div class="card wk2" id="d13">
+  <div class="card-header">🥣 D13（蛋黄缓冲日）</div>
+  <div class="card-body">
+    <table class="meal-table">
+      <thead><tr><th>餐次</th><th>内容</th><th>做法</th></tr></thead>
+      <tbody>
+        <tr class="row-meal1"><td>辅食①</td><td>自由搭配已安全食材 2-3勺（10-15g）</td><td>蛋黄排敏后观察期，不引入新食材</td></tr>
+        <tr class="row-meal2"><td>辅食②</td><td>红薯（20-30g）+猪肉泥（20-30g）+青菜碎（20-25g）</td><td>红薯做主食，全用已安全食材</td></tr>
+      </tbody>
+    </table>
+    <div class="finger-food">🤲 手指食物：蒸南瓜条 + 面粉棒</div>
+  </div>
+</div>
+
+<!-- D14 -->
+<div class="card wk2" id="d14">
+  <div class="card-header">🥣 D14（蛋黄缓冲日）</div>
+  <div class="card-body">
+    <table class="meal-table">
+      <thead><tr><th>餐次</th><th>内容</th><th>做法</th></tr></thead>
+      <tbody>
+        <tr class="row-meal1"><td>辅食①</td><td>自由搭配已安全食材 2-3勺（10-15g）</td><td>同D13，不引入新食材</td></tr>
+        <tr class="row-meal2"><td>辅食②</td><td>米粉（干粉10-15g）+猪肉泥（20-30g）+山药泥（10-15g）+西红柿碎（20-25g）</td><td>米粉做主食，全用已安全食材</td></tr>
+      </tbody>
+    </table>
+    <div class="finger-food">🤲 手指食物：蒸红薯条 + 面粉棒</div>
+  </div>
+</div>
+
+<!-- D15 -->
+<div class="card wk2" id="d15">
+  <div class="card-header">🥣 D15（大米排敏第1天）</div>
+  <div class="card-body">
+    <table class="meal-table">
+      <thead><tr><th>餐次</th><th>内容</th><th>做法</th></tr></thead>
+      <tbody>
+        <tr class="row-meal1"><td>辅食①</td><td><strong>🆕 大米粥</strong> 2-3勺（生米5-8g）</td><td><strong style="color:#C62828;">⚠️ 大米必须浸泡30分钟去砷！这步不能省！</strong> 大米浸泡30分钟→倒掉浸泡水→过量水煮（米:水=1:6）→倒掉多余水。只给米粥，不混其他新食材</td></tr>
+        <tr class="row-meal2"><td>辅食②</td><td>红薯（20-30g）+猪肉泥（20-30g）+青菜碎（20-25g）</td><td>红薯做主食（大米仍在排敏，下午不用粥）</td></tr>
+      </tbody>
+    </table>
+    <div class="finger-food">🤲 手指食物：蒸南瓜条 + 面粉棒</div>
+  </div>
+</div>
+
+<!-- D16 -->
+<div class="card wk2" id="d16">
+  <div class="card-header">🥣 D16（大米排敏第2天）</div>
+  <div class="card-body">
+    <table class="meal-table">
+      <thead><tr><th>餐次</th><th>内容</th><th>做法</th></tr></thead>
+      <tbody>
+        <tr class="row-meal1"><td>辅食①</td><td>大米粥 4-5勺（生米10-12g）（加量）</td><td><strong style="color:#C62828;">⚠️ 大米必须浸泡30分钟去砷！这步不能省！</strong> 同D15去砷做法</td></tr>
+        <tr class="row-meal2"><td>辅食②</td><td>米粉（干粉10-15g）+猪肉泥（20-30g）+山药泥（10-15g）+青菜碎（20-25g）</td><td>米粉做主食（大米仍在排敏，下午不用粥）</td></tr>
+      </tbody>
+    </table>
+    <div class="finger-food">🤲 手指食物：蒸红薯条 + 面粉棒</div>
+  </div>
+</div>
+
+<hr>
+
+<!-- ===== WEEK 3 ===== -->
+<div class="week-section wk3-bg" id="week3">第3周：胡萝卜 + 西蓝花重新挑战</div>
+
+<!-- D17 -->
+<div class="card wk3" id="d17">
+  <div class="card-header">🥣 D17（胡萝卜第1天）</div>
+  <div class="card-body">
+    <table class="meal-table">
+      <thead><tr><th>餐次</th><th>内容</th><th>做法</th></tr></thead>
+      <tbody>
+        <tr class="row-meal1"><td>辅食①</td><td><strong>🆕 胡萝卜泥</strong> 2勺（~10g）</td><td>去皮切丁蒸15分钟碾泥，直接喂</td></tr>
+        <tr class="row-meal2"><td>辅食②</td><td>小米粥（小米8-12g）+蛋黄（~17g）+猪肉泥（20-30g）+青菜碎（20-25g）</td><td>小米粥做主食</td></tr>
+      </tbody>
+    </table>
+    <div class="finger-food">🤲 手指食物：蒸胡萝卜条 + 面粉棒</div>
+  </div>
+</div>
+
+<!-- D18 -->
+<div class="card wk3" id="d18">
+  <div class="card-header">🥣 D18（胡萝卜第2天）</div>
+  <div class="card-body">
+    <table class="meal-table">
+      <thead><tr><th>餐次</th><th>内容</th><th>做法</th></tr></thead>
+      <tbody>
+        <tr class="row-meal1"><td>辅食①</td><td>胡萝卜泥 3-4勺（15-20g）（加量）</td><td>同D17做法</td></tr>
+        <tr class="row-meal2"><td>辅食②</td><td>红薯（20-30g）+蛋黄（~17g）+猪肉泥（20-30g）+冬瓜泥（20-25g）</td><td>红薯做主食</td></tr>
+      </tbody>
+    </table>
+    <div class="finger-food">🤲 手指食物：蒸胡萝卜条 + 面粉棒</div>
+  </div>
+</div>
+
+<!-- D19 -->
+<div class="card wk3" id="d19">
+  <div class="card-header">🥣 D19（胡萝卜第3天）</div>
+  <div class="card-body">
+    <table class="meal-table">
+      <thead><tr><th>餐次</th><th>内容</th><th>做法</th></tr></thead>
+      <tbody>
+        <tr class="row-meal1"><td>辅食①</td><td>胡萝卜泥 半份+（30-40g）</td><td>同D17做法</td></tr>
+        <tr class="row-meal2"><td>辅食②</td><td>小米粥（小米8-12g）+蛋黄（~17g）+猪肉泥（20-30g）+西红柿碎（20-25g）</td><td>小米粥做主食</td></tr>
+      </tbody>
+    </table>
+    <div class="finger-food">🤲 手指食物：蒸胡萝卜条 + 西蓝花小朵</div>
+  </div>
+</div>
+
+<!-- D20 -->
+<div class="card wk3" id="d20">
+  <div class="card-header">🥣 D20（西蓝花第1天）</div>
+  <div class="card-body">
+    <table class="meal-table">
+      <thead><tr><th>餐次</th><th>内容</th><th>做法</th></tr></thead>
+      <tbody>
+        <tr class="row-meal1"><td>辅食①</td><td><strong>🆕 西蓝花碎</strong> 2勺（~10g）</td><td>取小朵蒸10分钟切碎末，直接喂</td></tr>
+        <tr class="row-meal2"><td>辅食②</td><td>小碎面（干重10-15g）+蛋黄（~17g）+猪肉泥（20-30g）+胡萝卜泥（20-25g）</td><td>碎面做主食</td></tr>
+      </tbody>
+    </table>
+    <div class="finger-food">🤲 手指食物：蒸胡萝卜条 + 西蓝花小朵</div>
+  </div>
+</div>
+
+<!-- D21 -->
+<div class="card wk3" id="d21">
+  <div class="card-header">🥣 D21（西蓝花第2天）</div>
+  <div class="card-body">
+    <table class="meal-table">
+      <thead><tr><th>餐次</th><th>内容</th><th>做法</th></tr></thead>
+      <tbody>
+        <tr class="row-meal1"><td>辅食①</td><td>西蓝花碎 3-4勺（15-20g）</td><td>同D20做法</td></tr>
+        <tr class="row-meal2"><td>辅食②</td><td>米粉（干粉10-15g）+蛋黄（~17g）+猪肉泥（20-30g）+山药泥（10-15g）</td><td>米粉做主食</td></tr>
+      </tbody>
+    </table>
+    <div class="finger-food">🤲 手指食物：蒸胡萝卜条 + 西蓝花小朵</div>
+  </div>
+</div>
+
+<!-- D22 -->
+<div class="card wk3" id="d22">
+  <div class="card-header">🥣 D22（西蓝花第3天）</div>
+  <div class="card-body">
+    <table class="meal-table">
+      <thead><tr><th>餐次</th><th>内容</th><th>做法</th></tr></thead>
+      <tbody>
+        <tr class="row-meal1"><td>辅食①</td><td>西蓝花碎 半份+（30-40g）</td><td>同D20做法</td></tr>
+        <tr class="row-meal2"><td>辅食②</td><td>土豆泥（20-30g）+蛋黄（~17g）+猪肉泥（20-30g）+青菜碎（20-25g）</td><td>土豆做主食</td></tr>
+      </tbody>
+    </table>
+    <div class="finger-food">🤲 手指食物：蒸胡萝卜条 + 西蓝花小朵</div>
+  </div>
+</div>
+
+<!-- D23 -->
+<div class="card wk3 consolidation" id="d23">
+  <div class="card-header">⭐ D23（巩固日）</div>
+  <div class="card-body">
+    <table class="meal-table">
+      <thead><tr><th>餐次</th><th>内容</th><th>做法</th></tr></thead>
+      <tbody>
+        <tr class="row-meal1"><td>辅食①</td><td>胡萝卜+西蓝花混搭 2-3勺（10-15g）</td><td>两种已安全蔬菜混合喂</td></tr>
+        <tr class="row-meal2"><td>辅食②</td><td>小米粥（小米8-12g）+蔬菜混搭（胡萝卜/西蓝花/青菜任选2-3种，共20-25g）+蛋黄（~17g）或猪肉泥（20-30g）选一种蛋白</td><td>巩固日大杂烩，总量60-85g</td></tr>
+      </tbody>
+    </table>
+    <div class="finger-food">🤲 手指食物：蒸胡萝卜条 + 面粉棒</div>
+  </div>
+</div>
+
+<hr>
+
+<!-- ===== WEEK 4 ===== -->
+<div class="week-section wk4-bg" id="week4">第4周：鸡肉 + 白肉鱼 + 茄子</div>
+
+<!-- D24 -->
+<div class="card wk4" id="d24">
+  <div class="card-header">🥣 D24（鸡肉第1天）</div>
+  <div class="card-body">
+    <table class="meal-table">
+      <thead><tr><th>餐次</th><th>内容</th><th>做法</th></tr></thead>
+      <tbody>
+        <tr class="row-meal1"><td>辅食①</td><td><strong>🆕 鸡肉泥</strong> 2勺（~10g）</td><td>鸡腿肉去皮切小块蒸20分钟至烂趁热加汤汁打泥</td></tr>
+        <tr class="row-meal2"><td>辅食②</td><td>南瓜泥（20-30g）+蛋黄（~17g）+猪肉泥（20-30g）+青菜碎（20-25g）</td><td>南瓜做主食</td></tr>
+      </tbody>
+    </table>
+    <div class="finger-food">🤲 手指食物：蒸胡萝卜条 + 西蓝花小朵</div>
+  </div>
+</div>
+
+<!-- D25 -->
+<div class="card wk4" id="d25">
+  <div class="card-header">🥣 D25（鸡肉第2天）</div>
+  <div class="card-body">
+    <table class="meal-table">
+      <thead><tr><th>餐次</th><th>内容</th><th>做法</th></tr></thead>
+      <tbody>
+        <tr class="row-meal1"><td>辅食①</td><td>鸡肉泥 3-4勺（15-20g）</td><td>同D24做法</td></tr>
+        <tr class="row-meal2"><td>辅食②</td><td>米粉（干粉10-15g）+蛋黄（~17g）+猪肉泥（20-30g）+西红柿碎（20-25g）</td><td>米粉做主食</td></tr>
+      </tbody>
+    </table>
+    <div class="finger-food">🤲 手指食物：蒸胡萝卜条 + 西蓝花小朵</div>
+  </div>
+</div>
+
+<!-- D26 -->
+<div class="card wk4" id="d26">
+  <div class="card-header">🥣 D26（鸡肉第3天）</div>
+  <div class="card-body">
+    <table class="meal-table">
+      <thead><tr><th>餐次</th><th>内容</th><th>做法</th></tr></thead>
+      <tbody>
+        <tr class="row-meal1"><td>辅食①</td><td>鸡肉泥 半份+（30-40g）</td><td>同D24做法</td></tr>
+        <tr class="row-meal2"><td>辅食②</td><td>小碎面（干重10-15g）+鸡肉泥（20-30g）+胡萝卜泥（20-25g）+蛋黄（~17g）</td><td>碎面做主食</td></tr>
+      </tbody>
+    </table>
+    <div class="finger-food">🤲 手指食物：蒸胡萝卜条 + 西蓝花小朵</div>
+  </div>
+</div>
+
+<!-- D27 -->
+<div class="card wk4" id="d27">
+  <div class="card-header">🥣 D27（白肉鱼第1天）</div>
+  <div class="card-body">
+    <table class="meal-table">
+      <thead><tr><th>餐次</th><th>内容</th><th>做法</th></tr></thead>
+      <tbody>
+        <tr class="row-meal1"><td>辅食①</td><td><strong>🆕 鳕鱼泥</strong> 2勺（~10g）</td><td>鳕鱼去刺去皮蒸8-10分钟至熟透碾碎，<strong style="color:#C62828;">反复手摸检查无鱼刺！</strong></td></tr>
+        <tr class="row-meal2"><td>辅食②</td><td>红薯（20-30g）+蛋黄（~17g）+猪肉泥（20-30g）+冬瓜泥（20-25g）</td><td>红薯做主食</td></tr>
+      </tbody>
+    </table>
+    <div class="finger-food">🤲 手指食物：蒸胡萝卜条 + 西蓝花小朵</div>
+  </div>
+</div>
+
+<!-- D28 -->
+<div class="card wk4" id="d28">
+  <div class="card-header">🥣 D28（白肉鱼第2天）</div>
+  <div class="card-body">
+    <table class="meal-table">
+      <thead><tr><th>餐次</th><th>内容</th><th>做法</th></tr></thead>
+      <tbody>
+        <tr class="row-meal1"><td>辅食①</td><td>鳕鱼碎 3-4勺（15-20g）</td><td>同D27做法</td></tr>
+        <tr class="row-meal2"><td>辅食②</td><td>小米粥（小米8-12g）+鳕鱼（20-30g）+西蓝花碎（20-25g）+蛋黄（~17g）</td><td>小米粥做主食</td></tr>
+      </tbody>
+    </table>
+    <div class="finger-food">🤲 手指食物：蒸胡萝卜条 + 西蓝花小朵</div>
+  </div>
+</div>
+
+<!-- D29 -->
+<div class="card wk4" id="d29">
+  <div class="card-header">🥣 D29（白肉鱼第3天）</div>
+  <div class="card-body">
+    <table class="meal-table">
+      <thead><tr><th>餐次</th><th>内容</th><th>做法</th></tr></thead>
+      <tbody>
+        <tr class="row-meal1"><td>辅食①</td><td>鳕鱼碎 半份+（30-40g）</td><td>同D27做法</td></tr>
+        <tr class="row-meal2"><td>辅食②</td><td>米粉（干粉10-15g）+鳕鱼（20-30g）+胡萝卜泥（10-15g）+青菜碎（20-25g）</td><td>米粉做主食</td></tr>
+      </tbody>
+    </table>
+    <div class="finger-food">🤲 手指食物：蒸胡萝卜条 + 西蓝花小朵</div>
+  </div>
+</div>
+
+<!-- D30 -->
+<div class="card wk4 consolidation" id="d30">
+  <div class="card-header">⭐ D30（巩固日）</div>
+  <div class="card-body">
+    <table class="meal-table">
+      <thead><tr><th>餐次</th><th>内容</th><th>做法</th></tr></thead>
+      <tbody>
+        <tr class="row-meal1"><td>辅食①</td><td>任意安全蛋白 2-3勺（10-15g）</td><td>轮换猪肉/鸡肉/鱼肉/蛋黄</td></tr>
+        <tr class="row-meal2"><td>辅食②</td><td>自由搭配：主食（20-30g）+蛋白（20-30g）+蔬菜（20-25g），总量60-85g</td><td>三件套自由组合，轮换蛋白源</td></tr>
+      </tbody>
+    </table>
+    <div class="finger-food">🤲 手指食物：蒸胡萝卜条 + 西蓝花小朵</div>
+  </div>
+</div>
+
+<!-- D31 -->
+<div class="card wk4" id="d31">
+  <div class="card-header">🥣 D31（茄子第1天）</div>
+  <div class="card-body">
+    <table class="meal-table">
+      <thead><tr><th>餐次</th><th>内容</th><th>做法</th></tr></thead>
+      <tbody>
+        <tr class="row-meal1"><td>辅食①</td><td><strong>🆕 茄子泥</strong> 2-3勺（10-15g）（直接喂）</td><td>茄子去皮切丁蒸15分钟至软烂碾泥</td></tr>
+        <tr class="row-meal2"><td>辅食②</td><td>南瓜泥（20-30g）+蛋黄（~17g）+猪肉泥（20-30g）+青菜碎（20-25g）</td><td>南瓜做主食</td></tr>
+      </tbody>
+    </table>
+    <div class="finger-food">🤲 手指食物：蒸胡萝卜条 + 西蓝花小朵</div>
+  </div>
+</div>
+
+<!-- D32 -->
+<div class="card wk4" id="d32">
+  <div class="card-header">🥣 D32（茄子第2天）</div>
+  <div class="card-body">
+    <table class="meal-table">
+      <thead><tr><th>餐次</th><th>内容</th><th>做法</th></tr></thead>
+      <tbody>
+        <tr class="row-meal1"><td>辅食①</td><td>茄子泥 4-5勺（20-25g）（加量）</td><td>同D31做法</td></tr>
+        <tr class="row-meal2"><td>辅食②</td><td>小米粥（小米8-12g）+猪肉泥（20-30g）+西红柿碎（20-25g）+青菜碎（20-25g）</td><td>小米粥做主食</td></tr>
+      </tbody>
+    </table>
+    <div class="finger-food">🤲 手指食物：蒸胡萝卜条 + 西蓝花小朵</div>
+  </div>
+</div>
+
+<hr>
+
+<!-- ===== WEEK 5 ===== -->
+<div class="week-section wk5-bg" id="week5">第5周：花生 + 全蛋 + 豆腐</div>
+
+<!-- D33 -->
+<div class="card wk5" id="d33">
+  <div class="card-header">🥣 D33（花生酱第1天）</div>
+  <div class="card-body">
+    <table class="meal-table">
+      <thead><tr><th>餐次</th><th>内容</th><th>做法</th></tr></thead>
+      <tbody>
+        <tr class="row-meal1"><td>辅食①</td><td><strong>🆕 花生酱</strong>（~1g） 1/4小勺+温水稀释涂嘴唇观察30分钟</td><td>无糖无盐纯花生酱，<strong>不混其他食物</strong></td></tr>
+        <tr class="row-meal2"><td>辅食②</td><td>南瓜泥（20-30g）+蛋黄（~17g）+猪肉泥（20-30g）+青菜碎（20-25g）</td><td>南瓜做主食</td></tr>
+      </tbody>
+    </table>
+    <div class="finger-food">🤲 手指食物：嫩豆腐块 + 蒸胡萝卜条</div>
+  </div>
+</div>
+
+<!-- D34 -->
+<div class="card wk5" id="d34">
+  <div class="card-header">🥣 D34（花生酱第2天）</div>
+  <div class="card-body">
+    <table class="meal-table">
+      <thead><tr><th>餐次</th><th>内容</th><th>做法</th></tr></thead>
+      <tbody>
+        <tr class="row-meal1"><td>辅食①</td><td>花生酱（~2.5g） 1/2小勺稀释直接喂</td><td>如无反应，加量</td></tr>
+        <tr class="row-meal2"><td>辅食②</td><td>红薯（20-30g）+蛋黄（~17g）+猪肉泥（20-30g）+冬瓜泥（20-25g）</td><td>红薯做主食</td></tr>
+      </tbody>
+    </table>
+    <div class="finger-food">🤲 手指食物：嫩豆腐块 + 蒸南瓜条</div>
+  </div>
+</div>
+
+<!-- D35 -->
+<div class="card wk5" id="d35">
+  <div class="card-header">🥣 D35（花生酱第3天）</div>
+  <div class="card-body">
+    <table class="meal-table">
+      <thead><tr><th>餐次</th><th>内容</th><th>做法</th></tr></thead>
+      <tbody>
+        <tr class="row-meal1"><td>辅食①</td><td>花生酱（~5g） 1小勺稀释</td><td>如无反应继续</td></tr>
+        <tr class="row-meal2"><td>辅食②</td><td>小米粥（小米8-12g）+花生酱（~5g）稀释+蛋黄（~17g）+红薯（20-30g）+青菜碎（20-25g）</td><td>小米粥做主食</td></tr>
+      </tbody>
+    </table>
+    <div class="finger-food">🤲 手指食物：嫩豆腐块 + 蒸胡萝卜条</div>
+  </div>
+</div>
+
+<!-- D36 -->
+<div class="card wk5" id="d36">
+  <div class="card-header">🥣 D36（全蛋第1天 = 蛋黄+少量蛋清）</div>
+  <div class="card-body">
+    <table class="meal-table">
+      <thead><tr><th>餐次</th><th>内容</th><th>做法</th></tr></thead>
+      <tbody>
+        <tr class="row-meal1"><td>辅食①</td><td><strong>🆕 少量蛋清+全蛋黄</strong>（~20g）</td><td>鸡蛋煮熟，取指甲盖大小蛋清碾碎+全蛋黄混合直接喂</td></tr>
+        <tr class="row-meal2"><td>辅食②</td><td>米粉（干粉10-15g）+猪肉泥（20-30g）+南瓜泥（20-30g）+青菜碎（20-25g）</td><td>米粉做主食</td></tr>
+      </tbody>
+    </table>
+    <div class="finger-food">🤲 手指食物：嫩豆腐块 + 蒸胡萝卜条</div>
+  </div>
+</div>
+
+<!-- D37 -->
+<div class="card wk5" id="d37">
+  <div class="card-header">🥣 D37（全蛋第2天）</div>
+  <div class="card-body">
+    <table class="meal-table">
+      <thead><tr><th>餐次</th><th>内容</th><th>做法</th></tr></thead>
+      <tbody>
+        <tr class="row-meal1"><td>辅食①</td><td>全蛋半个（~25g）</td><td>同D36做法，增加蛋清量</td></tr>
+        <tr class="row-meal2"><td>辅食②</td><td>小碎面（干重10-15g）+全蛋半个（~25g）+西红柿（20-25g）+猪肉泥（20-30g）</td><td>西红柿已安全，去皮去籽切碎</td></tr>
+      </tbody>
+    </table>
+    <div class="finger-food">🤲 手指食物：嫩豆腐块 + 蛋黄碎块</div>
+  </div>
+</div>
+
+<!-- D38 -->
+<div class="card wk5" id="d38">
+  <div class="card-header">🥣 D38（全蛋第3天）</div>
+  <div class="card-body">
+    <table class="meal-table">
+      <thead><tr><th>餐次</th><th>内容</th><th>做法</th></tr></thead>
+      <tbody>
+        <tr class="row-meal1"><td>辅食①</td><td>全蛋1个（~50g）</td><td>整个全蛋直接喂</td></tr>
+        <tr class="row-meal2"><td>辅食②</td><td>米粉（干粉10-15g）+全蛋（~50g）+胡萝卜泥（20-25g）+冬瓜泥（20-25g）</td><td>米粉做主食</td></tr>
+      </tbody>
+    </table>
+    <div class="finger-food">🤲 手指食物：嫩豆腐块 + 蒸胡萝卜条</div>
+  </div>
+</div>
+
+<!-- D39 -->
+<div class="card wk5" id="d39">
+  <div class="card-header">🥣 D39（嫩豆腐第1天）</div>
+  <div class="card-body">
+    <table class="meal-table">
+      <thead><tr><th>餐次</th><th>内容</th><th>做法</th></tr></thead>
+      <tbody>
+        <tr class="row-meal1"><td>辅食①</td><td><strong>🆕 嫩豆腐</strong> 2勺（~10g）</td><td>开水烫1分钟碾碎直接喂</td></tr>
+        <tr class="row-meal2"><td>辅食②</td><td>南瓜泥（20-30g）+蛋黄（~17g）+猪肉泥（20-30g）+青菜碎（20-25g）</td><td>南瓜做主食</td></tr>
+      </tbody>
+    </table>
+    <div class="finger-food">🤲 手指食物：嫩豆腐块 + 小饭团</div>
+  </div>
+</div>
+
+<!-- D40 -->
+<div class="card wk5" id="d40">
+  <div class="card-header">🥣 D40（嫩豆腐第2天）</div>
+  <div class="card-body">
+    <table class="meal-table">
+      <thead><tr><th>餐次</th><th>内容</th><th>做法</th></tr></thead>
+      <tbody>
+        <tr class="row-meal1"><td>辅食①</td><td>嫩豆腐 3-4勺（15-20g）</td><td>同D39做法</td></tr>
+        <tr class="row-meal2"><td>辅食②</td><td>小米粥（小米8-12g）+豆腐（20-30g）+猪肉泥（20-30g）+青菜碎（20-25g）</td><td>小米粥做主食</td></tr>
+      </tbody>
+    </table>
+    <div class="finger-food">🤲 手指食物：小饭团 + 蛋黄碎块</div>
+  </div>
+</div>
+
+<!-- D41 -->
+<div class="card wk5" id="d41">
+  <div class="card-header">🥣 D41（嫩豆腐第3天）</div>
+  <div class="card-body">
+    <table class="meal-table">
+      <thead><tr><th>餐次</th><th>内容</th><th>做法</th></tr></thead>
+      <tbody>
+        <tr class="row-meal1"><td>辅食①</td><td>嫩豆腐 半份+（50-60g）</td><td>同D39做法</td></tr>
+        <tr class="row-meal2"><td>辅食②</td><td>小碎面（干重10-15g）+豆腐（20-30g）+蛋黄（~17g）+西蓝花碎（20-25g）</td><td>碎面做主食</td></tr>
+      </tbody>
+    </table>
+    <div class="finger-food">🤲 手指食物：小饭团 + 嫩豆腐块</div>
+  </div>
+</div>
+
+<hr>
+
+<!-- ===== WEEK 6 ===== -->
+<div class="week-section wk6-bg" id="week6">第6周：高敏蔬菜（菠菜 + 包菜）</div>
+
+<!-- D42 -->
+<div class="card wk6" id="d42">
+  <div class="card-header">🥣 D42（菠菜第1天）</div>
+  <div class="card-body">
+    <table class="meal-table">
+      <thead><tr><th>餐次</th><th>内容</th><th>做法</th></tr></thead>
+      <tbody>
+        <tr class="row-meal1"><td>辅食①</td><td><strong>🆕 菠菜碎</strong> 2-3勺（10-15g）</td><td>菠菜焯水30秒（必须！去草酸），捞出切碎末，直接喂</td></tr>
+        <tr class="row-meal2"><td>辅食②</td><td>南瓜泥（20-30g）+猪肉泥（20-30g）+青菜碎（20-25g）</td><td>南瓜做主食</td></tr>
+      </tbody>
+    </table>
+    <div class="finger-food">🤲 手指食物：嫩豆腐块 + 小饭团</div>
+  </div>
+</div>
+
+<!-- D43 -->
+<div class="card wk6" id="d43">
+  <div class="card-header">🥣 D43（菠菜第2天）</div>
+  <div class="card-body">
+    <table class="meal-table">
+      <thead><tr><th>餐次</th><th>内容</th><th>做法</th></tr></thead>
+      <tbody>
+        <tr class="row-meal1"><td>辅食①</td><td>菠菜碎 4-5勺（20-25g）（加量）</td><td>同D42做法</td></tr>
+        <tr class="row-meal2"><td>辅食②</td><td>红薯（20-30g）+蛋黄（~17g）+猪肉泥（20-30g）+冬瓜泥（20-25g）</td><td>红薯做主食</td></tr>
+      </tbody>
+    </table>
+    <div class="finger-food">🤲 手指食物：嫩豆腐块 + 小饭团</div>
+  </div>
+</div>
+
+<!-- D44 -->
+<div class="card wk6" id="d44">
+  <div class="card-header">🥣 D44（包菜第1天）</div>
+  <div class="card-body">
+    <table class="meal-table">
+      <thead><tr><th>餐次</th><th>内容</th><th>做法</th></tr></thead>
+      <tbody>
+        <tr class="row-meal1"><td>辅食①</td><td><strong>🆕 包菜碎</strong> 2-3勺（10-15g）</td><td>取嫩叶去硬梗，煮10分钟至软烂，切碎末，直接喂</td></tr>
+        <tr class="row-meal2"><td>辅食②</td><td>小碎面（干重10-15g）+蛋黄（~17g）+猪肉泥（20-30g）+胡萝卜泥（20-25g）</td><td>碎面做主食</td></tr>
+      </tbody>
+    </table>
+    <div class="finger-food">🤲 手指食物：嫩豆腐块 + 小饭团</div>
+  </div>
+</div>
+
+<!-- D45 -->
+<div class="card wk6" id="d45">
+  <div class="card-header">🥣 D45（包菜第2天）</div>
+  <div class="card-body">
+    <table class="meal-table">
+      <thead><tr><th>餐次</th><th>内容</th><th>做法</th></tr></thead>
+      <tbody>
+        <tr class="row-meal1"><td>辅食①</td><td>包菜碎 4-5勺（20-25g）（加量）</td><td>同D44做法</td></tr>
+        <tr class="row-meal2"><td>辅食②</td><td>小米粥（小米8-12g）+蛋黄（~17g）+猪肉泥（20-30g）+西蓝花碎（20-25g）</td><td>小米粥做主食</td></tr>
+      </tbody>
+    </table>
+    <div class="finger-food">🤲 手指食物：小饭团 + 嫩豆腐块</div>
+  </div>
+</div>
+
+<!-- D46-D48 -->
+<div class="card wk6 consolidation" id="d46">
+  <div class="card-header">⭐ D46-D48（巩固 + 肉类策略6-7）</div>
+  <div class="card-body">
+    <table class="meal-table">
+      <thead><tr><th>餐次</th><th>内容</th><th>做法</th></tr></thead>
+      <tbody>
+        <tr class="row-meal1"><td>辅食①</td><td>自由搭配 2-3勺（10-15g）</td><td>从已安全食材中选择</td></tr>
+        <tr class="row-meal2"><td>辅食②</td><td>自由组合：主食（20-30g）+蛋白（20-30g）+蔬菜（20-25g），总量60-85g</td><td>如肉类策略尚未锁定，试<strong>策略6（碎末不打泥）</strong>和<strong>策略7（换蛋白源）</strong></td></tr>
+      </tbody>
+    </table>
+    <div class="finger-food">🤲 手指食物：小饭团 + 嫩豆腐块</div>
+  </div>
+</div>
+
+<hr>
+
+<!-- ===== WEEK 7 ===== -->
+<div class="week-section wk7-bg" id="week7">第7周：最终巩固</div>
+
+<!-- D49-D51 -->
+<div class="card wk7 consolidation" id="d49">
+  <div class="card-header">⭐ D49-D51（全面巩固）</div>
+  <div class="card-body">
+    <table class="meal-table">
+      <thead><tr><th>餐次</th><th>内容</th><th>做法</th></tr></thead>
+      <tbody>
+        <tr class="row-meal1"><td>辅食①</td><td>自由搭配 2-3勺（10-15g）</td><td>从已安全食材中自由选择</td></tr>
+        <tr class="row-meal2"><td>辅食②</td><td>自由组合：主食（20-30g）+蛋白（20-30g）+蔬菜（20-25g），总量60-85g</td><td>全面复盘可接受的主食清单（米粉/小米粥/碎面/面粉糊糊/面粉食物棒）和蛋白质来源清单（猪肉/鸡肉/鱼肉/蛋黄/豆腐）</td></tr>
+      </tbody>
+    </table>
+    <div class="finger-food">🤲 手指食物：小饭团 + 嫩豆腐块</div>
+  </div>
+</div>
+
+<hr>
+
+<!-- ===== SECTION 6: 食材安全清单 ===== -->
+<h2 id="sec6">六、食材安全清单</h2>
+
+<div class="tip-box">
+  <strong>✅ 已安全（11种）：</strong>高铁小米粉、低筋面粉（D1起可用面粉糊糊）、南瓜、红薯、猪肉、青菜、冬瓜、土豆、黄瓜、西红柿、小米（D17起煮粥）
+</div>
+
+<table class="data-table">
+  <thead>
+    <tr><th>周次</th><th>引入食材</th><th>详情</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>第1周</td><td>🆕 低敏蔬菜</td><td>山药（D1-D3，3天）、豌豆（D4-D5）、西葫芦（D6-D7）</td></tr>
+    <tr><td>第2周</td><td>🆕 蛋黄 + 缓冲 + 大米</td><td>蛋黄（D8-D12，从1/4到全蛋黄）、缓冲期（D13-D14）、大米（D15-D16，浸泡去砷+过量水煮）</td></tr>
+    <tr><td>第3周</td><td>🆕 疑似过敏重新挑战</td><td>胡萝卜（D17-D19）、西蓝花（D20-D22）</td></tr>
+    <tr><td>第4周</td><td>🆕 新蛋白源 + 蔬菜</td><td>鸡肉（D24-D26）、白肉鱼（D27-D29）、茄子（D31-D32）</td></tr>
+    <tr><td>第5周</td><td>🆕 高敏食材</td><td>花生（D33-D35）、全蛋（D36-D38）、豆腐（D39-D41）</td></tr>
+    <tr><td>第6周</td><td>🆕 高敏蔬菜</td><td>菠菜（D42-D43）、包菜（D44-D45）</td></tr>
+    <tr><td>第7周</td><td>最终巩固</td><td>所有已安全食材自由组合（D49-D51）</td></tr>
+  </tbody>
+</table>
+
+<p><strong>碎面（小麦）：</strong>如低筋面粉排敏通过，可直接使用，不需单独排敏。</p>
+
+<hr>
+
+<!-- ===== SECTION 7: 基础食谱做法速查 ===== -->
+<h2 id="sec7">七、基础食谱做法速查</h2>
+
+<details>
+  <summary>📋 展开/折叠全部食谱做法</summary>
+  <div class="detail-content">
+    <table class="data-table">
+      <thead>
+        <tr><th>食材</th><th>做法</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>米粉</strong></td><td>按包装说明冲调，保持能挂勺不滴落的稠度</td></tr>
+        <tr><td><strong>小米粥</strong></td><td>小米:水 = 1:5（如小米8g加水40ml），大火煮开转小火熬至米粒开花浓稠（约25分钟）。小米无需去砷处理，从D17起作为默认粥底</td></tr>
+        <tr><td><strong>五倍粥（大米）</strong></td><td>大米:水 = 1:5（如生米8g加水40ml），大火煮开转小火熬至米粒开花浓稠（约30分钟）。仅限D15-D16大米排敏日使用，生米用量见第二节米粥表</td></tr>
+        <tr><td><strong>七倍粥</strong></td><td>大米:水 = 1:7（如生米8g加水56ml），同上但更稀一些</td></tr>
+        <tr><td><strong>面粉糊糊</strong></td><td>低筋面粉+温水调成稠糊状，可直接作为主食载体（D1起可用）</td></tr>
+        <tr><td><strong>小碎面</strong></td><td>婴儿面条/细挂面掰碎，煮至筷子一夹就断（约8-10分钟），剪成1-2cm短段</td></tr>
+        <tr><td><strong>南瓜泥</strong></td><td>去皮去籽切小块，蒸15分钟至软，叉子碾碎或料理棒打泥</td></tr>
+        <tr><td><strong>红薯泥</strong></td><td>去皮切块蒸20分钟至软烂，碾碎</td></tr>
+        <tr><td><strong>土豆泥</strong></td><td>去皮切块蒸15分钟，碾碎</td></tr>
+        <tr><td><strong>冬瓜泥</strong></td><td>去皮去籽切块蒸10分钟，碾碎</td></tr>
+        <tr><td><strong>黄瓜泥</strong></td><td>去皮去籽碾碎（可生吃，也可蒸5分钟更温和）</td></tr>
+        <tr><td><strong>青菜</strong></td><td>开水焯30秒（去草酸/农残），捞出切碎末</td></tr>
+        <tr><td><strong>山药泥</strong></td><td><strong>戴手套</strong>去皮切丁蒸15分钟，碾泥（保留黏液，不要打太细）</td></tr>
+        <tr><td><strong>豌豆泥</strong></td><td>豌豆蒸10分钟至软烂，碾泥或料理棒打泥</td></tr>
+        <tr><td><strong>茄子泥</strong></td><td>茄子去皮切丁蒸15分钟至软烂，碾泥</td></tr>
+        <tr><td><strong>西葫芦泥</strong></td><td>去皮去籽切丁蒸10分钟，碾碎</td></tr>
+        <tr><td><strong>胡萝卜泥</strong></td><td>去皮切丁蒸15分钟至软烂，碾碎</td></tr>
+        <tr><td><strong>西蓝花碎</strong></td><td>取小朵蒸10分钟至软烂，切碎末</td></tr>
+        <tr><td><strong>猪肉泥</strong></td><td>生肉切小块→蒸熟（或压力锅30分钟）→趁热加汤汁/油打泥或剁碎末</td></tr>
+        <tr><td><strong>鸡肉泥</strong></td><td>鸡腿肉去皮切小块蒸20分钟至烂，趁热加汤汁打泥</td></tr>
+        <tr><td><strong>鳕鱼/鲈鱼</strong></td><td>去刺去皮蒸8-10分钟至熟透，叉子碾碎，<strong style="color:#C62828;">反复手摸检查无鱼刺</strong></td></tr>
+        <tr><td><strong>蛋黄</strong></td><td>鸡蛋冷水下锅煮10分钟（全熟），取出蛋黄碾碎，加温水/母乳调糊</td></tr>
+        <tr><td><strong>全蛋</strong></td><td>煮熟后蛋黄+蛋清一起碾碎</td></tr>
+        <tr><td><strong>嫩豆腐</strong></td><td>开水烫1分钟，碾碎</td></tr>
+        <tr><td><strong>花生酱</strong></td><td>无糖无盐纯花生酱 + 温水稀释成糊状</td></tr>
+        <tr><td><strong>大米去砷粥</strong></td><td><strong style="color:#C62828;">大米提前浸泡30分钟→倒掉浸泡水→过量水煮（米:水=1:6）→大火煮开转小火熬至米粒开花浓稠（约30分钟）→倒掉多余的水，只留粥。不可省略浸泡和过量水煮步骤</strong></td></tr>
+        <tr><td><strong>菠菜</strong></td><td><strong style="color:#C62828;">必须焯水</strong>：开水焯30秒去草酸，捞出切碎末。不可直接蒸或煮</td></tr>
+        <tr><td><strong>包菜</strong></td><td>取嫩叶，去硬梗，煮10分钟至软烂，切碎末</td></tr>
+        <tr><td><strong>面粉食物棒</strong></td><td>低筋面粉+水/蔬菜泥揉成面团，搓成手指粗细小条，蒸15分钟至熟。可混入肉泥增加蛋白质。适合练抓握</td></tr>
+      </tbody>
+    </table>
+  </div>
+</details>
+
+<hr>
+
+<!-- ===== SECTION 8: "噗出来"行为应对 ===== -->
+<h2 id="sec8">八、"噗出来"行为应对</h2>
+
+<h3>蔬菜类"噗"（豌豆射手式）</h3>
+<ul>
+  <li>8月龄正常探索行为，宝宝发现嘴巴能把东西推出去，觉得好玩</li>
+  <li>不是拒绝进食的信号</li>
+  <li>应对：保持淡定，不强化反应（不笑也不生气），继续平静地喂</li>
+  <li>如果连续噗3次以上，可以暂停这顿，不强迫</li>
+</ul>
+
+<h3>肉类"噗"（皱眉头+嘴角漏出+干呕）</h3>
+<ul>
+  <li>质感不适的信号，按第三节策略逐一尝试</li>
+  <li>如果改良后仍然拒绝，不强迫，换回她接受的蔬菜+米粉</li>
+  <li>蛋黄和鱼肉可以作为过渡蛋白来源，不用死磕猪肉</li>
+</ul>
+
+<hr>
+
+<!-- ===== SECTION 9: 水果暂不添加 ===== -->
+<h2 id="sec9">九、水果暂不添加</h2>
+
+<div class="info-box">
+  <strong>结论：</strong>现阶段不加水果。
+</div>
+
+<h3>理由</h3>
+<ul>
+  <li>水果提供的营养（维生素、纤维、钾）已在南瓜、红薯、土豆、冬瓜、青菜中全部覆盖，没有哪种营养素是只有水果才能提供的</li>
+  <li>当前优先级是：解决肉类/蛋白质接受度 &gt; 排敏扩食材 &gt; 保住奶量。水果是锦上添花，不是必需</li>
+  <li>崔玉涛明确禁止果汁（"不要用果汁代替水果，以免糖分摄入过多"），水果甜味有干扰辅食接受度的风险</li>
+  <li>水果加进去多占胃容量，对奶量本已偏低的宝宝不利</li>
+</ul>
+
+<h3>何时考虑添加</h3>
+<p>肉类接受度改善、排敏基本完成后（约第7周末），如果辅食量上来、胃容量有富余，可引入1-2种低甜度水果（苹果泥、香蕉泥）作为餐后点缀，不单独给、不饭前给。</p>
+
+<hr>
+
+<!-- ===== SECTION 10: 决策总结 ===== -->
+<h2 id="sec10">十、Grill-Me压力测试决策总结</h2>
+
+<table class="data-table">
+  <thead>
+    <tr><th>#</th><th>决策点</th><th>选择</th><th>理由</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>1</td><td>奶量波动(650-760 vs 700ml)</td><td>先执行2周，用称量法验证</td><td>中午奶量130-180ml波动大，辅食量上来后热量可补奶量缺口</td></tr>
+    <tr><td>2</td><td>中午辅食(奶后2-3勺（10-15g）)</td><td>保留但不强求</td><td>保中午130-180ml奶量优先</td></tr>
+    <tr><td>3</td><td>蛋黄过敏处理</td><td>按严重程度分级(轻1月/中3月/重6月+医生)</td><td>不同级别风险收益不同</td></tr>
+    <tr><td>4</td><td>执行方式</td><td>姥姥执行+详细操作指南</td><td>计划与执行分离，降低沟通成本</td></tr>
+    <tr><td>5</td><td>蛋白质缺口</td><td>蛋黄提前到第1-2周引入（D8起）</td><td>蛋黄营养价值高，早期引入降低过敏风险</td></tr>
+    <tr><td>6</td><td>排敏时间表</td><td>全串行7周，山药3天+低敏蔬菜2天，蛋黄D8引入，W2加大米，W6加菠菜/包菜</td><td>安全性优先，新增大米去砷+高敏蔬菜排敏，延长1周</td></tr>
+    <tr><td>7</td><td>出反应怎么办</td><td>按分级等待/跳过不延长/巩固日先观察1天</td><td>务实处理，不因单一食材拖慢整体进度</td></tr>
+    <tr><td>8</td><td>肉类策略排期</td><td>W1试1-3（每2-3天一个），D30试4-5，W6-7试6-7（如需），有效即锁定</td><td>找到方案后不再反复切换</td></tr>
+  </tbody>
+</table>
+
+<!-- ===== FOOTER ===== -->
+<div class="footer">
+  <p><em>本方案基于崔玉涛《自然养育法》、美国儿科学会《育儿百科》第七版、《中国居民膳食指南（2016）》编写。具体执行请根据宝宝实际反应灵活调整。如有持续拒食、体重下降、严重过敏反应，请及时就医。</em></p>
+</div>
+
+</main>
+</div>
+
+</body>
+</html>
